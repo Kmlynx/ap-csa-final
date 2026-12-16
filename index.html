@@ -511,6 +511,10 @@
 
   html[data-theme="dark"] .timeline-item::before { color: #08111b; }
 
+  .timer-display { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 6px; }
+  tr.slot-active td { background: var(--accent-soft, rgba(37,99,235,.08)); }
+  tr.slot-done td { opacity: .55; }
+  .plan-check { width: 16px; height: 16px; accent-color: var(--accent, #2563eb); cursor: pointer; }
   .time-slot {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-weight: 800;
@@ -655,6 +659,20 @@
         </div>
       </div>
       <aside class="grid" style="gap:14px">
+        <div class="card" id="planTimer">
+          <h3>Plan timer</h3>
+          <div class="timer-display" id="timerDisplay">0:00</div>
+          <p class="muted small" id="timerSlot">Press start when you begin the plan.</p>
+          <div class="progress-line" style="margin-top:10px">
+            <div class="progress-shell"><div class="progress-bar" id="timerBar"></div></div>
+            <span class="progress-label" id="timerPct">0%</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn solid" type="button" id="timerToggle">Start</button>
+            <button class="btn outline" type="button" id="timerReset">Reset</button>
+          </div>
+          <p class="muted small" style="margin-top:10px">Highlights the block you should be in. Keeps running if you reload.</p>
+        </div>
         <div class="callout tip">
           <strong>Priority order</strong>
           Arrays first because they are the newest unit — familiar but barely practiced. Iteration next because it carries the largest weighting and the hardest tracing questions. Units 1–3 last, as a rapid pass: they mostly support the others.
@@ -1853,6 +1871,103 @@ if (store.get('csa-deck-filter')) {
   rebuildDeck();
 }
 renderCard();
+
+// ── Plan timer + checkboxes
+const planTable = document.querySelector('#cram-plan table');
+const planRows = planTable ? Array.from(planTable.querySelectorAll('tbody tr')) : [];
+const planBounds = planRows.map(row => {
+  const m = row.querySelector('.time-slot').textContent.match(/(\d+):(\d+)\u2013(\d+):(\d+)/);
+  return m ? [Number(m[1]) * 60 + Number(m[2]), Number(m[3]) * 60 + Number(m[4])] : null;
+});
+let planDone = (() => {
+  try {
+    const saved = JSON.parse(store.get('csa-plan-done') || 'null');
+    if (Array.isArray(saved) && saved.length === planRows.length) return saved;
+  } catch (e) {}
+  return new Array(planRows.length).fill(false);
+})();
+planRows.forEach((row, i) => {
+  const td = document.createElement('td');
+  const box = document.createElement('input');
+  box.type = 'checkbox';
+  box.className = 'plan-check';
+  box.checked = planDone[i];
+  box.setAttribute('aria-label', 'Mark block ' + (i + 1) + ' done');
+  box.addEventListener('change', () => {
+    planDone[i] = box.checked;
+    row.classList.toggle('slot-done', box.checked);
+    store.set('csa-plan-done', JSON.stringify(planDone));
+  });
+  td.appendChild(box);
+  row.appendChild(td);
+  row.classList.toggle('slot-done', planDone[i]);
+});
+const planHead = planTable.querySelector('thead tr');
+if (planHead) {
+  const th = document.createElement('th');
+  th.textContent = 'Done';
+  planHead.appendChild(th);
+}
+
+let timerElapsed = Number(store.get('csa-timer-elapsed') || 0);
+let timerRunning = store.get('csa-timer-running') === '1';
+let timerStamp = null;
+const timerDisplay = document.getElementById('timerDisplay');
+const timerSlot = document.getElementById('timerSlot');
+const timerBar = document.getElementById('timerBar');
+const timerPct = document.getElementById('timerPct');
+const timerToggle = document.getElementById('timerToggle');
+const PLAN_TOTAL = planBounds.length ? planBounds[planBounds.length - 1][1] : 0;
+
+function fmt(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function renderTimer() {
+  timerDisplay.textContent = fmt(timerElapsed);
+  const pct = PLAN_TOTAL ? Math.min(100, Math.round(timerElapsed / PLAN_TOTAL * 100)) : 0;
+  timerBar.style.width = pct + '%';
+  timerPct.textContent = pct + '%';
+  let active = -1;
+  planBounds.forEach((b, i) => {
+    if (b && timerElapsed >= b[0] && timerElapsed < b[1]) active = i;
+    planRows[i].classList.toggle('slot-active', i === active);
+  });
+  if (timerElapsed >= PLAN_TOTAL) {
+    timerSlot.textContent = 'Plan complete — go scan the recall list or sleep.';
+  } else if (active >= 0) {
+    const label = planRows[active].querySelector('.time-slot').textContent;
+    timerSlot.textContent = 'Current block: ' + label + ' (' + fmt(planBounds[active][1] - timerElapsed) + ' left in block)';
+  } else {
+    timerSlot.textContent = timerRunning ? 'Between blocks — keep moving.' : 'Press start when you begin the plan.';
+  }
+}
+
+setInterval(() => {
+  if (!timerRunning) return;
+  timerElapsed += 1;
+  store.set('csa-timer-elapsed', String(timerElapsed));
+  renderTimer();
+}, 1000);
+
+timerToggle.addEventListener('click', () => {
+  timerRunning = !timerRunning;
+  timerToggle.textContent = timerRunning ? 'Pause' : 'Start';
+  if (timerRunning) store.set('csa-timer-running', '1'); else store.remove('csa-timer-running');
+});
+document.getElementById('timerReset').addEventListener('click', () => {
+  timerRunning = false;
+  timerElapsed = 0;
+  store.remove('csa-timer-elapsed');
+  store.remove('csa-timer-running');
+  timerToggle.textContent = 'Start';
+  renderTimer();
+});
+if (timerRunning) timerToggle.textContent = 'Pause';
+renderTimer();
 
 const quizData = [
   {
