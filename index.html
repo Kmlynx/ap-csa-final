@@ -165,7 +165,6 @@
 
   main { padding: 24px 0 54px; }
   section { scroll-margin-top: 72px; margin: 30px 0; }
-  #class-drill { scroll-margin-top: 76px; }
 
   .section-head {
     display: flex;
@@ -599,9 +598,9 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-card">
-      <span class="eyebrow">Test tomorrow · Units 1–6</span>
+      <span class="eyebrow">Test tomorrow · Units 1–4 and 6</span>
       <h1>AP CSA Semester 1 Final Review</h1>
-      <p class="hero-sub">A concise, high-priority study guide for the first six units of AP CSA: primitive types, using objects, selection, iteration, writing classes, and arrays. Start with the timed plan, then use the quiz and flashcards for active recall.</p>
+      <p class="hero-sub">A concise, high-priority study guide for your AP CSA semester final: primitive types, using objects, selection, iteration, and arrays. Start with the timed plan, then use the quiz and flashcards for active recall.</p>
       <div class="hero-actions">
         <a class="btn primary" href="#cram-plan">3-hour priority plan</a>
         <a class="btn ghost" href="#cheat-sheet">Cheat sheet</a>
@@ -620,7 +619,6 @@
     <a href="#unit2">Unit 2</a>
     <a href="#unit3">Unit 3</a>
     <a href="#unit4">Unit 4</a>
-    <a href="#unit5">Unit 5</a>
     <a href="#unit6">Unit 6</a>
     <a href="#flashcards">Flashcards</a>
     <a href="#quiz">Quiz</a>
@@ -648,8 +646,8 @@
               <tr><td class="time-slot">0:15–0:55</td><td><a href="#unit6">Unit 6 Arrays</a>: creation, traversal, then the <a href="#array-drill">array-algorithm drill</a>. This is the newest material, so it is the least practiced.</td><td>Write the sum, maximum, count, and search patterns from memory without index mistakes.</td></tr>
               <tr><td class="time-slot">0:55–1:05</td><td>Take a real break: drink water and step away from the screen.</td><td>Return on time.</td></tr>
               <tr><td class="time-slot">1:05–1:45</td><td><a href="#unit4">Unit 4 Iteration</a>: loops, string algorithms, nested loops.</td><td>Trace loops exactly and write reverse-string, digit extraction, counting, and min/max patterns.</td></tr>
-              <tr><td class="time-slot">1:45–2:15</td><td><a href="#class-drill">Unit 5 Writing Classes</a>: complete the Book class drill without looking.</td><td>Write private instance variables, constructors, accessors, mutators, static members, and <code>this</code>.</td></tr>
-              <tr><td class="time-slot">2:15–2:35</td><td>Units 1–3 rapid pass: <a href="#unit1">integer division and casting</a>, <a href="#unit2">Strings</a>, <a href="#unit3">De Morgan and if tracing</a>.</td><td>Predict outputs and explain <code>substring</code>, <code>equals</code>, <code>null</code>, and short-circuiting.</td></tr>
+              <tr><td class="time-slot">1:45–2:15</td><td>Units 1–3 rapid pass: <a href="#unit1">integer division and casting</a>, <a href="#unit2">Strings and Math.random()</a>, <a href="#unit3">De Morgan and if tracing</a>.</td><td>Predict outputs and explain <code>substring</code>, <code>equals</code>, <code>null</code>, and short-circuiting.</td></tr>
+              <tr><td class="time-slot">2:15–2:35</td><td><a href="#flashcards">Flashcards</a> fast pass — flip each unit and flag anything you cannot answer instantly.</td><td>Re-check only the flagged cards.</td></tr>
               <tr><td class="time-slot">2:35–3:00</td><td>Take the <a href="#quiz">practice quiz</a> — filter to Unit 6 first, then Unit 4. Redo every miss, then scan the <a href="#final-prep">final recall list</a>.</td><td>Explain why each correct answer is correct, not just which letter it is. Then stop and sleep.</td></tr>
 </tbody>
           </table>
@@ -658,11 +656,11 @@
       <aside class="grid" style="gap:14px">
         <div class="callout tip">
           <strong>Priority order</strong>
-          Arrays first because they are the newest unit — familiar but barely practiced. Iteration next because it carries the largest weighting and the hardest tracing questions. Writing classes third because class-writing tasks reward rehearsal. Units 1–3 last, as a rapid pass: they mostly support the others.
+          Arrays first because they are the newest unit — familiar but barely practiced. Iteration next because it carries the largest weighting and the hardest tracing questions. Units 1–3 last, as a rapid pass: they mostly support the others.
         </div>
         <div class="callout warn">
           <strong>If you only have 2 hours</strong>
-          Use 30 minutes for arrays, 25 for iteration, 20 for writing classes, 20 for Units 1–3, 15 for the quiz, and 10 for the cheat sheet and common mistakes.
+          Use 35 minutes for arrays, 30 for iteration, 25 for Units 1–3, 20 for the quiz, and 10 for the cheat sheet and common mistakes.
         </div>
         <div class="callout danger">
           <strong>Do not</strong>
@@ -695,10 +693,6 @@
           <tr><td><code>for</code> loop order</td><td>initialize once → check condition → body → update → repeat</td></tr>
           <tr><td>Nested loop execution count</td><td>Inner loop finishes all iterations for each outer-loop iteration</td></tr>
           <tr><td>Constructor rules</td><td>Same name as class, no return type, initializes object state</td></tr>
-          <tr><td>Encapsulation</td><td>Instance variables usually <code>private</code>; interactions through methods</td></tr>
-          <tr><td>Primitive parameter</td><td>Method receives a copy; caller's variable is unchanged</td></tr>
-          <tr><td>Object reference parameter</td><td>Method receives a copy of the reference to the same object; mutation can be visible</td></tr>
-          <tr><td><code>static</code> method limitation</td><td>No <code>this</code>; cannot directly use instance variables or instance methods</td></tr>
           <tr><td>Array length</td><td><code>arr.length</code> — a field, no parentheses. Strings use the method <code>s.length()</code></td></tr>
           <tr><td>Valid array indices</td><td><code>0</code> through <code>arr.length - 1</code>; anything else throws <code>ArrayIndexOutOfBoundsException</code></td></tr>
           <tr><td>Array traversal loop</td><td><code>for (int i = 0; i &lt; arr.length; i++)</code> — use <code>&lt;</code>, never <code>&lt;=</code></td></tr>
@@ -1184,251 +1178,6 @@ for (int i = 0; i &lt; s.length(); i++) {
     </div>
   </section>
 
-  <section id="unit5">
-    <div class="unit-banner">
-      <div class="unit-number">5</div>
-      <div>
-        <h2>Writing Classes</h2>
-        <p class="muted">Designing your own reference types with state and behavior.</p>
-      </div>
-      <div class="weight"><strong>5–7.5%</strong> AP exam weighting</div>
-    </div>
-
-    <div class="grid two">
-      <article class="card">
-        <h3>Anatomy of a class</h3>
-        <pre class="code"><code>public class BankAccount {
-    private String owner;
-    private double balance;
-    private static int accountCount = 0;
-
-    public BankAccount(String owner,
-                       double startBalance) {
-        this.owner = owner;
-        balance = startBalance;
-        accountCount++;
-    }
-
-    public String getOwner() {
-        return owner;
-    }
-
-    public double getBalance() {
-        return balance;
-    }
-
-    public void deposit(double amount) {
-        if (amount &gt; 0) {
-            balance += amount;
-        }
-    }
-
-    public static int getAccountCount() {
-        return accountCount;
-    }
-}</code></pre>
-        <ul class="concept-list">
-          <li><code>private</code> restricts access to the declaring class; <code>public</code> allows access from outside.</li>
-          <li>Instance variables belong to each object and are usually <code>private</code> for encapsulation.</li>
-          <li>Public methods define how other classes are allowed to interact with the object.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h3>Constructors</h3>
-        <ul class="concept-list">
-          <li>A constructor initializes an object's state: its instance variables and their values.</li>
-          <li>Constructor name = class name. Constructors have no return type, not even <code>void</code>.</li>
-          <li>Constructors can be overloaded with different parameter lists.</li>
-          <li>If no constructor is written, Java supplies a no-parameter default constructor.</li>
-          <li>Default attribute values: numeric zero values, <code>false</code> for <code>boolean</code>, and <code>null</code> for reference types.</li>
-        </ul>
-        <pre class="code"><code>public class Student {
-    private String name;
-    private int grade;
-
-    public Student(String name, int grade) {
-        this.name = name;
-        this.grade = grade;
-    }
-
-    public Student(String name) {
-        this.name = name;
-        grade = 9;
-    }
-}</code></pre>
-        <div class="callout warn" style="margin-top:14px">
-          <strong>Exam note</strong>
-          The key skill is initializing every instance variable correctly. Check that every constructor leaves the object in a valid state.
-        </div>
-      </article>
-
-      <article class="card">
-        <h3>Methods: how to write them</h3>
-        <ul class="concept-list">
-          <li>A <code>void</code> method does not return a value.</li>
-          <li>A non-void method returns one value compatible with its return type.</li>
-          <li><code>return</code> immediately exits the method; code after it in the same path is unreachable.</li>
-          <li>An accessor gets information about object state. Accessors are non-void.</li>
-          <li>A mutator changes object state. Mutators are often void.</li>
-        </ul>
-        <pre class="code"><code>public double getBalance() {     // accessor
-    return balance;
-}
-
-public void deposit(double amount) {  // mutator
-    if (amount &gt; 0) {
-        balance += amount;
-    }
-}
-
-public boolean canAfford(double cost) {
-    return balance &gt;= cost;
-}</code></pre>
-      </article>
-
-      <article class="card">
-        <h3>Passing and returning object references</h3>
-        <p>Java is call by value. The parameter receives a copy of the argument.</p>
-        <pre class="code"><code>public void bonus(int points) {
-    points += 100;   // caller's int does NOT change
-}
-
-public void depositInto(BankAccount acct, double amount) {
-    acct.deposit(amount);
-    // The shared object CAN change
-}
-
-public void replace(BankAccount acct) {
-    acct = new BankAccount("New", 0);
-    // The caller's reference does NOT change
-}</code></pre>
-        <ul class="concept-list">
-          <li>Primitive argument: changing the parameter never changes the caller's variable.</li>
-          <li>Object-reference argument: the parameter copies the reference, so both variables refer to the same object.</li>
-          <li>Reassigning the reference parameter inside the method does not reassign the caller's reference.</li>
-          <li>Returning an object returns a reference, not a copy of the object.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h3>Class variables and methods</h3>
-        <ul class="concept-list">
-          <li>A class variable is declared with <code>static</code>; all objects share one copy.</li>
-          <li>A class method is also <code>static</code> and belongs to the class.</li>
-          <li>Static methods cannot directly access instance variables or call instance methods. They need an object parameter or another object reference.</li>
-          <li>Public static variables are accessed as <code>ClassName.variable</code>.</li>
-          <li>A variable declared <code>final</code> cannot be modified after initialization.</li>
-        </ul>
-        <pre class="code"><code>public class Counter {
-    private static int total = 0;
-    private int myCount = 0;
-
-    public void increment() {
-        total++;
-        myCount++;
-    }
-
-    public static int getTotal() {
-        return total;
-    }
-}</code></pre>
-      </article>
-
-      <article class="card">
-        <h3>Scope, access, and this</h3>
-        <ul class="concept-list">
-          <li>Local variables are declared inside blocks, including constructors and methods. They can be used only inside that block.</li>
-          <li>Parameters count as local variables.</li>
-          <li>If a local variable or parameter has the same name as an instance variable, the local one shadows the instance variable.</li>
-          <li><code>this</code> is a reference to the current object inside an instance method or constructor.</li>
-          <li>Static methods do not have a <code>this</code> reference.</li>
-        </ul>
-        <pre class="code"><code>private String name;
-
-public Student(String name) {
-    this.name = name;  // instance variable = parameter
-}
-
-public void printStudent() {
-    System.out.println(this.name);
-}</code></pre>
-      </article>
-    </div>
-
-    <div class="card" id="class-drill" style="margin-top:16px">
-      <h3>Class-design drill</h3>
-      <p class="muted">Write this from memory, then compare your version to the pattern.</p>
-      <div class="grid two" style="margin-top:14px">
-        <div class="callout tip">
-          <strong>Prompt</strong>
-          Design a <code>Book</code> class. Each book has a title, author, and page count. Include a two-parameter constructor for title and author that starts pages at 0, a three-parameter constructor, accessors, a mutator to add pages, and a static count of books created.
-        </div>
-        <div>
-          <details>
-            <summary>Show one possible solution</summary>
-            <pre class="code"><code>public class Book {
-    private String title;
-    private String author;
-    private int pages;
-    private static int booksCreated = 0;
-
-    public Book(String title, String author) {
-        this.title = title;
-        this.author = author;
-        pages = 0;
-        booksCreated++;
-    }
-
-    public Book(String title, String author, int pages) {
-        this.title = title;
-        this.author = author;
-        this.pages = pages;
-        booksCreated++;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getAuthor() {
-        return author;
-    }
-
-    public int getPages() {
-        return pages;
-    }
-
-    public void addPages(int amount) {
-        if (amount &gt; 0) {
-            pages += amount;
-        }
-    }
-
-    public static int getBooksCreated() {
-        return booksCreated;
-    }
-}</code></pre>
-          </details>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <h3>Unit 5 mastery checklist</h3>
-      <div class="checklist">
-        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-anatomy" type="checkbox"><span>I can identify class headers, instance variables, constructors, methods, and encapsulation choices.</span></label>
-        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-constructors" type="checkbox"><span>I can write overloaded constructors and initialize every instance variable.</span></label>
-        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-methods" type="checkbox"><span>I can write accessors, mutators, void methods, non-void methods, and correct return statements.</span></label>
-        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-references" type="checkbox"><span>I can trace primitive parameters, object-reference parameters, reference reassignment, and returned references.</span></label>
-        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-static" type="checkbox"><span>I can explain static variables, static methods, and why static methods cannot directly use instance state.</span></label>
-        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-scope" type="checkbox"><span>I can determine where variables are in scope and when local variables shadow instance variables.</span></label>
-        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-this" type="checkbox"><span>I can use <code>this</code> to refer to the current object and know when no <code>this</code> reference exists.</span></label>
-        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-write" type="checkbox"><span>I can write a complete small class from memory without looking at an example.</span></label>
-      </div>
-    </div>
-  </section>
-
   <section id="unit6">
     <div class="unit-banner">
       <div class="unit-number">6</div>
@@ -1702,15 +1451,6 @@ for (int i = 0; i &lt; scores.length; i++) {
         </div>
       </article>
       <article class="card unit-card">
-        <span class="pill green">Unit 5 · 5–7.5%</span>
-        <h3 style="margin-top:12px">Writing Classes</h3>
-        <p class="muted">Encapsulation, constructors, methods, object references, static members, scope, and <code>this</code>.</p>
-        <div class="progress-line">
-          <div class="progress-shell"><div class="progress-bar" data-progress-bar="u5"></div></div>
-          <span class="progress-label" data-progress-label="u5">0%</span>
-        </div>
-      </article>
-      <article class="card unit-card">
         <span class="pill orange">Unit 6 · 10–15%</span>
         <h3 style="margin-top:12px">Arrays</h3>
         <p class="muted">Creation, traversal, enhanced for loops, standard algorithms, object arrays, and reference semantics.</p>
@@ -1766,7 +1506,6 @@ for (int i = 0; i &lt; scores.length; i++) {
             <option value="U2">Unit 2: Using objects</option>
             <option value="U3">Unit 3: Booleans and if</option>
             <option value="U4">Unit 4: Iteration</option>
-            <option value="U5">Unit 5: Writing classes</option>
             <option value="U6">Unit 6: Arrays</option>
           </select>
         </div>
@@ -1782,7 +1521,7 @@ for (int i = 0; i &lt; scores.length; i++) {
     <div class="section-head">
       <div>
         <h2>Practice quiz</h2>
-        <p>53 questions across all six units, weighted toward arrays and iteration. Choices reshuffle on every reset — retake until the reasoning is automatic, and review every explanation, including the ones you answer correctly.</p>
+        <p>150 questions — 30 per covered unit — weighted toward arrays and iteration. Choices reshuffle on every reset. Filter by unit or by missed questions; incorrect questions stay unlocked so you can retry them.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <select id="quizFilter" style="width:auto" aria-label="Filter quiz questions by unit">
@@ -1791,8 +1530,8 @@ for (int i = 0; i &lt; scores.length; i++) {
           <option value="U2">Unit 2: Using objects</option>
           <option value="U3">Unit 3: Booleans and if</option>
           <option value="U4">Unit 4: Iteration</option>
-          <option value="U5">Unit 5: Writing classes</option>
           <option value="U6">Unit 6: Arrays</option>
+          <option value="missed">Missed questions</option>
         </select>
         <button class="btn outline" type="button" id="resetQuiz">Reset quiz</button>
       </div>
@@ -1828,7 +1567,7 @@ for (int i = 0; i &lt; scores.length; i++) {
         <div class="timeline" style="margin-top:16px">
           <div class="timeline-item"><div><h4>5 minutes: recall rules</h4><p class="muted">Write the random-range formula, substring endpoint rule, reference-vs-content comparison, and both De Morgan's laws.</p></div></div>
           <div class="timeline-item"><div><h4>10 minutes: loop and array tracing</h4><p class="muted">Trace one <code>while</code> loop, one <code>for</code> loop, one nested loop, and one array traversal. Write the loop-control variable values beside the code.</p></div></div>
-          <div class="timeline-item"><div><h4>10 minutes: class skeleton</h4><p class="muted">Write a class shell from memory: private instance variables, constructor, accessor, mutator, static variable, and static method.</p></div></div>
+          <div class="timeline-item"><div><h4>10 minutes: array algorithms</h4><p class="muted">Write the sum, max, count, and search patterns from memory — the exact loops from the array drill.</p></div></div>
           <div class="timeline-item"><div><h4>5 minutes: mistakes</h4><p class="muted">Scan the common-mistakes section and any quiz questions missed earlier. Say the correction out loud.</p></div></div>
         </div>
       </div>
@@ -1836,12 +1575,12 @@ for (int i = 0; i &lt; scores.length; i++) {
         <div class="card">
           <h3>20-minute writing drill</h3>
           <ol style="margin:12px 0 0;padding-left:20px">
-            <li>Pick a real object: playlist, bank account, pet, game player, or library book.</li>
-            <li>List 2–4 attributes it “has.” Those become private instance variables.</li>
-            <li>List 3–5 behaviors it can perform or provide. Those become methods.</li>
-            <li>Write two constructors and initialize every attribute.</li>
-            <li>Add one static variable shared by all objects.</li>
-            <li>Write a driver class or main method that creates and uses two objects.</li>
+            <li>From memory, write the four core array loops: sum, maximum, count-if, linear search.</li>
+            <li>Write a loop that prints an array in reverse order.</li>
+            <li>Write a loop that doubles every element in place — then explain why that needs an indexed loop, not enhanced for.</li>
+            <li>Write a while loop that extracts and sums the digits of an int.</li>
+            <li>Write a String reverse using <code>substring(i, i + 1)</code>.</li>
+            <li>Check each against the patterns in Units 4 and 6. Rewrite any you missed.</li>
           </ol>
         </div>
         <div class="card">
@@ -1852,9 +1591,9 @@ for (int i = 0; i &lt; scores.length; i++) {
             <li><code>equals</code> for object contents, <code>==</code> for references</li>
             <li><code>!(a &amp;&amp; b) = !a || !b</code>; <code>!(a || b) = !a &amp;&amp; !b</code></li>
             <li><code>for</code> loop order: init → check → body → update</li>
-            <li>Constructor: class name, no return type, initializes state</li>
-            <li>Instance variables private; methods often public</li>
-            <li>Static methods have no <code>this</code></li>
+            <li><code>new int[n]</code> makes zeros; valid indices are <code>0</code>–<code>n-1</code></li>
+            <li>Enhanced <code>for</code> reads only — indexed loop required to modify</li>
+            <li>Linear search returns <code>-1</code> when the target is absent</li>
             <li><code>arr.length</code> has no parentheses; indices run <code>0</code> to <code>length - 1</code></li>
             <li>Max/min start at <code>arr[0]</code>, never <code>0</code></li>
             <li>Arrays passed to methods can be mutated; object array slots start <code>null</code></li>
@@ -1862,7 +1601,7 @@ for (int i = 0; i &lt; scores.length; i++) {
         </div>
         <div class="callout warn">
           <strong>Scope note</strong>
-          This site covers Units 1–6 of the ten-unit AP CSA course organization — everything through arrays. ArrayLists, 2D arrays, inheritance, and recursion are typically second-semester topics and are not included here.
+          This site covers Units 1–4 and Unit 6 of the ten-unit AP CSA course organization — everything on this exam through arrays. Writing classes, ArrayLists, 2D arrays, inheritance, and recursion are not on this test and are not included here.
         </div>
       </aside>
     </div>
@@ -1872,7 +1611,7 @@ for (int i = 0; i &lt; scores.length; i++) {
 <footer>
   <div class="wrap">
     <p><strong>AP CSA Semester 1 Final Review</strong></p>
-    <p class="small" style="margin-top:6px">Single-file, offline-friendly review resource covering Units 1–6 (primitive types through arrays) of the ten-unit AP CSA course organization.</p>
+    <p class="small" style="margin-top:6px">Single-file, offline-friendly review resource covering Units 1–4 and 6 (primitive types, objects, booleans/if, iteration, arrays) of the ten-unit AP CSA course organization.</p>
   </div>
 </footer>
 
@@ -1915,7 +1654,7 @@ checks.forEach(box => {
 });
 
 function updateProgress() {
-  const units = ['u1', 'u2', 'u3', 'u4', 'u5', 'u6'];
+  const units = ['u1', 'u2', 'u3', 'u4', 'u6'];
   let total = 0;
   let done = 0;
   units.forEach(unit => {
@@ -1967,30 +1706,17 @@ const flashcards = [
   { unit: 'U4', front: 'In nested loops, when does the outer loop continue?', back: 'Only after the inner loop completes all of its iterations for the current outer iteration.' },
   { unit: 'U4', front: 'How do you reverse a String?', back: 'Create a new empty String and append one-character substrings from the end back toward index 0.' },
   { unit: 'U4', front: 'How do you extract the digits of an int?', back: '<code>n % 10</code> gives the last digit; <code>n /= 10</code> removes it. Repeat while n &gt; 0 — digits come out in reverse order.' },
-  { unit: 'U5', front: 'What is encapsulation?', back: 'Hiding implementation details inside a class, usually by making instance variables private and exposing behavior through methods.' },
-  { unit: 'U5', front: 'What are the constructor naming rules?', back: 'Same name as the class and no return type, not even <code>void</code>.' },
-  { unit: 'U5', front: 'What happens if you write no constructor?', back: 'Java provides a no-parameter default constructor, and attributes receive default values.' },
-  { unit: 'U5', front: 'Default values for attributes?', back: '<code>int</code> → <code>0</code>, <code>double</code> → <code>0.0</code>, <code>boolean</code> → <code>false</code>, reference types → <code>null</code>.' },
-  { unit: 'U5', front: 'Accessor vs. mutator?', back: 'An accessor returns information about state. A mutator changes state.' },
-  { unit: 'U5', front: 'What happens when a primitive is passed to a method?', back: 'The parameter gets a copy of the value. Changes to the parameter do not affect the caller\'s variable.' },
-  { unit: 'U5', front: 'What happens when an object reference is passed to a method?', back: 'The parameter gets a copy of the reference to the same object. Mutating the object can be visible to the caller; reassigning the parameter is not.' },
-  { unit: 'U5', front: 'What can a static method access directly?', back: 'Static variables and other static methods. It cannot directly access instance variables, instance methods, or <code>this</code>.' },
-  { unit: 'U5', front: 'What does <code>this</code> mean?', back: 'Inside a constructor or instance method, <code>this</code> references the current object.' },
-  { unit: 'U5', front: 'What happens when a parameter has the same name as an instance variable?', back: 'The parameter shadows the instance variable. Use <code>this.name</code> to refer to the instance variable.' },
-  { unit: 'U6', front: 'What does <code>new int[5]</code> create?', back: 'An array of five int slots, all initialized to <code>0</code>. doubles default to <code>0.0</code>, booleans to <code>false</code>, object references to <code>null</code>.' },
-  { unit: 'U6', front: 'Array length: parentheses or not?', back: 'No parentheses — <code>arr.length</code> is a field. Strings use the method <code>s.length()</code>.' },
-  { unit: 'U6', front: 'Which array indices are valid?', back: '<code>0</code> through <code>arr.length - 1</code>. Anything else throws <code>ArrayIndexOutOfBoundsException</code>.' },
-  { unit: 'U6', front: 'What can\'t an enhanced for loop do?', back: 'It has no index, and assigning to the loop variable does not modify the array. Use an indexed loop to modify elements or traverse partially.' },
-  { unit: 'U6', front: 'How do you find the maximum value in an array?', back: 'Set max to <code>arr[0]</code>, loop from index 1, and replace max whenever a larger element appears. Initializing to 0 fails for all-negative data.' },
-  { unit: 'U6', front: 'What does <code>int[] b = a;</code> do?', back: 'It copies the reference, not the array. Both variables refer to the same array, so changes through one are visible through the other.' },
-  { unit: 'U6', front: 'What can a method change when passed an array?', back: 'It can modify the array\'s contents through the copied reference. Reassigning the parameter to a new array is invisible to the caller.' },
-  { unit: 'U6', front: 'What is in each slot of <code>new Book[10]</code>?', back: 'Ten <code>null</code> references. No Book constructor runs; fill each slot before calling methods on it.' },
-  { unit: 'U6', front: 'How do you average an int array without integer division?', back: 'Cast before dividing: <code>(double) sum / arr.length</code>.' }
+  { unit: 'U6', front: 'Valid index range for <code>new int[8]</code>?', back: '<code>0</code> through <code>7</code>. <code>length</code> is 8, but the maximum index is <code>length - 1</code>.' },
+  { unit: 'U6', front: 'Default values in <code>new int[4]</code>? In <code>new String[4]</code>?', back: '<code>0</code> for int elements; <code>null</code> for String elements.' },
+  { unit: 'U6', front: 'Array <code>length</code> vs. String <code>length()</code>?', back: 'Arrays use the field <code>length</code>; Strings use the method <code>length()</code>. Mixing them is a compile error.' },
+  { unit: 'U6', front: 'Can an enhanced for loop modify array elements?', back: 'No. It iterates over copies of the values. Use an indexed loop when you need to write back.' },
+  { unit: 'U6', front: 'Standard max pattern?', back: 'Seed <code>max</code> with <code>nums[0]</code>, then compare every element and update when you find a larger one.' },
+  { unit: 'U6', front: 'What happens with <code>nums[nums.length]</code>?', back: '<code>ArrayIndexOutOfBoundsException</code> at run time — one index too far.' },
+  { unit: 'U6', front: 'What does <code>int[] b = a;</code> do?', back: 'Copies the reference, not the contents. Both names point to one array, so changes through <code>b</code> are visible through <code>a</code>.' },
+  { unit: 'U6', front: 'How do you search an array?', back: 'Linear search: loop through indices, compare each element to the target, return the index on a match, return <code>-1</code> after the loop.' },
+  { unit: 'U6', front: 'How do you safely pass through only part of an array?', back: 'Loop with explicit bounds — e.g. <code>i &lt; nums.length / 2</code> — rather than the full <code>length</code>.' },
 ];
 
-let deck = flashcards.slice();
-let cardIndex = 0;
-let flipped = false;
 const flashcardEl = document.getElementById('flashcard');
 const cardTag = document.getElementById('cardTag');
 const cardFront = document.getElementById('cardFront');
@@ -1998,15 +1724,11 @@ const cardBack = document.getElementById('cardBack');
 const cardHint = document.getElementById('cardHint');
 const cardPosition = document.getElementById('cardPosition');
 const deckFilter = document.getElementById('deckFilter');
+let deck = flashcards.slice();
+let cardIndex = 0;
+let flipped = false;
 
 function renderCard() {
-  if (!deck.length) {
-    cardTag.textContent = 'No cards';
-    cardFront.innerHTML = 'No flashcards in this filter.';
-    cardBack.innerHTML = '';
-    cardPosition.textContent = 'Card 0 of 0';
-    return;
-  }
   const card = deck[cardIndex];
   cardTag.textContent = 'Unit ' + card.unit.substring(1);
   cardFront.innerHTML = flipped ? card.back : card.front;
@@ -2056,7 +1778,14 @@ document.getElementById('shuffleCards').addEventListener('click', () => {
   flipped = false;
   renderCard();
 });
-deckFilter.addEventListener('change', rebuildDeck);
+deckFilter.addEventListener('change', () => {
+  store.set('csa-deck-filter', deckFilter.value);
+  rebuildDeck();
+});
+if (store.get('csa-deck-filter')) {
+  deckFilter.value = store.get('csa-deck-filter');
+  rebuildDeck();
+}
 renderCard();
 
 const quizData = [
@@ -2107,6 +1836,208 @@ const quizData = [
     choices: ['-8', '-7', '7', '8'],
     answer: 1,
     why: 'Casting to int truncates toward zero. It never rounds, so -7.99 becomes -7.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the value of <code>2 + 3 * 4 - 1</code>?',
+    code: '',
+    choices: ['19', '13', '24', '9'],
+    answer: 1,
+    why: 'Multiplication happens first: 3 * 4 = 12. Then left to right: 2 + 12 - 1 = 13.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the value of <code>5 / 10</code> in Java?',
+    code: '',
+    choices: ['0', '0.5', '5', 'The expression does not compile'],
+    answer: 0,
+    why: 'Both operands are ints, so the result is an int. 0.5 truncates to 0 — a result students often miss because it produces no error.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the final value of <code>x</code>?',
+    code: 'int x = 3;\nx++;\nx++;\nx--;',
+    choices: ['3', '5', '4', '6'],
+    answer: 2,
+    why: 'x goes 3 → 4 → 5 → 4.'
+  },
+  {
+    unit: 'U1',
+    question: 'Given <code>int sum</code> and <code>int count</code>, which expression correctly computes the average as a <code>double</code>?',
+    code: '',
+    choices: [
+      '<code>double avg = sum / count;</code>',
+      '<code>double avg = (double) sum / count;</code>',
+      '<code>double avg = (double)(sum / count);</code>',
+      '<code>double avg = sum / count * 1.0;</code>'
+    ],
+    answer: 1,
+    why: 'The cast must apply before the division. In the other three, integer division happens first and the fraction is already lost.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the value of <code>x</code> after <code>int x = 9 / 4;</code>?',
+    code: '',
+    choices: ['2', '2.25', '2.0', 'The line does not compile'],
+    answer: 0,
+    why: 'Integer division of 9 / 4 gives 2, and the int variable stores it exactly. The compile succeeds because 2 is already an int.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the output?',
+    code: 'System.out.println(1 + 2 * 3 - 4 / 2);',
+    choices: ['5', '3', '7', '2.5'],
+    answer: 0,
+    why: 'Multiplication and division first: 2 * 3 = 6 and 4 / 2 = 2. Then left to right: 1 + 6 - 2 = 5.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the value of <code>-7 % 3</code> in Java?',
+    code: '',
+    choices: ['2', '-1', '1', '-2'],
+    answer: 1,
+    why: 'Java remainder takes the sign of the dividend. Since -7 / 3 truncates to -2, the remainder is -7 - (-2 × 3) = -1.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the value of <code>10 % 3</code>?',
+    code: '',
+    choices: ['3', '1', '3.33', '0'],
+    answer: 1,
+    why: '10 = 3 × 3 + 1, so the remainder is 1.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the output?',
+    code: 'System.out.println((double)(5 / 2));',
+    choices: ['2.5', '2.0', '2', 'The code does not compile'],
+    answer: 1,
+    why: 'The cast applies after the division. 5 / 2 is integer division producing 2, and only then is it widened to 2.0.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the output?',
+    code: 'System.out.println("sum: " + 2 + 3);',
+    choices: ['<code>sum: 5</code>', '<code>sum: 23</code>', '<code>sum: 32</code>', 'The code does not compile'],
+    answer: 1,
+    why: 'Concatenation proceeds left to right: "sum: " + 2 becomes "sum: 2", then + 3 becomes "sum: 23".'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the output?',
+    code: 'System.out.println("sum: " + (2 + 3));',
+    choices: ['<code>sum: 23</code>', '<code>sum: 5</code>', '<code>sum: 32</code>', 'The code does not compile'],
+    answer: 1,
+    why: 'Parentheses force the addition first: 2 + 3 = 5, then concatenation produces "sum: 5". Compare with the unparenthesized version.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the output?',
+    code: 'System.out.println("a\\"b");',
+    choices: ['a"b', 'a\\"b', 'ab', 'The code does not compile'],
+    answer: 0,
+    why: '\\" is the escape sequence for a double quote inside a String literal, so the output is a"b.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the output?',
+    code: 'System.out.print("X");\nSystem.out.print("Y");\nSystem.out.println("Z");',
+    choices: ['X, Y, and Z each on their own line', 'XYZ on one line', 'XY on one line, then Z on the next', 'ZYX on one line'],
+    answer: 1,
+    why: 'print does not advance to a new line, so X, Y, and Z all appear together as XYZ. The println only affects what comes after.'
+  },
+  {
+    unit: 'U1',
+    question: 'What happens with this line: <code>int x = 7.5;</code>?',
+    code: '',
+    choices: ['x becomes 7', 'x becomes 7.5', 'x becomes 8', 'The line does not compile'],
+    answer: 3,
+    why: 'Assigning a double to an int variable is narrowing, which requires an explicit cast. Java refuses to compile it — it never silently truncates here.'
+  },
+  {
+    unit: 'U1',
+    question: 'What happens with this line: <code>boolean b = 1;</code>?',
+    code: '',
+    choices: ['b becomes true', 'b becomes false', 'The line does not compile', 'b becomes 1'],
+    answer: 2,
+    why: 'Java booleans are not numbers. Unlike some languages, 1 cannot be treated as true — only true and false are valid boolean values.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the final value of <code>x</code>?',
+    code: 'int x = 20;\nx /= 3;',
+    choices: ['6', '6.67', '7', '2'],
+    answer: 0,
+    why: 'x /= 3 is x = x / 3 with integer division: 20 / 3 = 6.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the value of <code>2 + 10 % 3</code>?',
+    code: '',
+    choices: ['0', '3', '4', '2'],
+    answer: 1,
+    why: '% shares precedence with * and /, so it happens before +: 10 % 3 = 1, then 2 + 1 = 3.'
+  },
+  {
+    unit: 'U1',
+    question: 'What happens when an int calculation exceeds <code>Integer.MAX_VALUE</code>?',
+    code: '',
+    choices: ['The program throws an exception', 'The value stays at MAX_VALUE', 'The result wraps around within the int range', 'The code does not compile'],
+    answer: 2,
+    why: 'Integer overflow silently wraps within the fixed int range — no error, just a wrong-looking value.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the value of the expression <code>0.1 + 0.2 == 0.3</code>?',
+    code: '',
+    choices: ['<code>true</code>', '<code>false</code>', 'The expression does not compile', 'It depends on the computer'],
+    answer: 1,
+    why: 'Round-off error: 0.1 and 0.2 cannot be stored exactly in binary floating point, so their sum is very close to but not exactly 0.3.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the value of <code>(int) 9.99 % 2</code>?',
+    code: '',
+    choices: ['1.99', '1', '0', 'The expression does not compile'],
+    answer: 1,
+    why: 'The cast binds tightly: (int) 9.99 is 9, then 9 % 2 is 1.'
+  },
+  {
+    unit: 'U1',
+    question: 'What happens with these lines?',
+    code: 'double d = 4;\nint x = d;',
+    choices: ['x becomes 4', 'x becomes 4.0', 'The code does not compile', 'x becomes 0'],
+    answer: 2,
+    why: 'Even though 4 has no fractional part, d is a double. Narrowing from double to int always requires an explicit cast.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the output?',
+    code: 'System.out.println(10 / 4 * 2);',
+    choices: ['5', '4', '4.0', '2'],
+    answer: 1,
+    why: 'Equal precedence evaluates left to right: 10 / 4 is integer division giving 2, then 2 * 2 = 4.'
+  },
+  {
+    unit: 'U1',
+    question: 'What happens with this line: <code>double d = 5;</code>?',
+    code: '',
+    choices: ['The line does not compile because 5 is an int', 'd becomes 5.0', 'd becomes 5 only after a cast', 'The line causes a run-time error'],
+    answer: 1,
+    why: 'Widening from int to double is automatic and safe — no cast needed. d holds 5.0.'
+  },
+  {
+    unit: 'U1',
+    question: 'Which line correctly declares a boolean variable?',
+    code: '',
+    choices: [
+      '<code>boolean done = "false";</code>',
+      '<code>bool done = false;</code>',
+      '<code>boolean done = false;</code>',
+      '<code>boolean done = 0;</code>'
+    ],
+    answer: 2,
+    why: 'The type is boolean (not bool), and its values are true/false — not strings or numbers.'
   },
   {
     unit: 'U2',
@@ -2176,6 +2107,187 @@ const quizData = [
     choices: ['2', '3', '5', '6'],
     answer: 3,
     why: 'Math.random() scaled by 4 truncates to 0–3; adding 2 gives 2 through 5 inclusive. 6 is impossible.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is returned by <code>"program".substring(2)</code>?',
+    code: '',
+    choices: ['<code>"gram"</code>', '<code>"ogram"</code>', '<code>"ogr"</code>', '<code>"pr"</code>'],
+    answer: 1,
+    why: 'The single-argument substring takes everything from index 2 to the end: p0 r1 o2 g3 r4 a5 m6.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is returned by <code>"hello".indexOf("z")</code>?',
+    code: '',
+    choices: ['<code>0</code>', '<code>5</code>', '<code>-1</code>', 'A StringIndexOutOfBoundsException occurs'],
+    answer: 2,
+    why: 'indexOf returns -1 when the substring is not found. It does not throw an exception.'
+  },
+  {
+    unit: 'U2',
+    question: 'Given these overloaded methods, which call invokes the version that takes a double?',
+    code: 'public static int calc(int a, int b) { ... }\npublic static double calc(double a) { ... }',
+    choices: ['<code>calc(2, 3)</code>', '<code>calc(2)</code>', '<code>calc(2.5)</code>', '<code>calc()</code>'],
+    answer: 2,
+    why: '2.5 is a double literal, so it matches calc(double a). calc(2) would not compile — no single-int version exists.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is the value of <code>Math.pow(2, 3)</code>?',
+    code: '',
+    choices: ['<code>8.0</code>', '<code>8</code>', '<code>6.0</code>', '<code>9.0</code>'],
+    answer: 0,
+    why: 'Math.pow always returns a double, even when the result is a whole number: 2³ = 8.0, not the int 8.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is returned by <code>"hello world".length()</code>?',
+    code: '',
+    choices: ['10', '11', '12', '5'],
+    answer: 1,
+    why: 'The space counts as a character: 5 letters + 1 space + 5 letters = 11.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is returned by <code>"hello".substring(1, 4)</code>?',
+    code: '',
+    choices: ['<code>"ell"</code>', '<code>"ello"</code>', '<code>"hel"</code>', '<code>"ll"</code>'],
+    answer: 0,
+    why: 'Indexes 1, 2, 3 are e, l, l. The end index 4 is excluded.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is the result of <code>"hello".equals("Hello")</code>?',
+    code: '',
+    choices: ['<code>true</code>', '<code>false</code>', '<code>0</code>', 'The expression does not compile'],
+    answer: 1,
+    why: 'equals is case-sensitive. H and h are different characters, so the strings do not match.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is returned by <code>"abc".compareTo("abc")</code>?',
+    code: '',
+    choices: ['A negative value', 'A positive value', '<code>0</code>', '<code>true</code>'],
+    answer: 2,
+    why: 'Identical contents compare as equal, and compareTo returns 0 for equality.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is the output?',
+    code: 'String s = "a";\ns += "b";\nSystem.out.println(s);',
+    choices: ['a', 'ab', 'The code does not compile because Strings are immutable', 'b'],
+    answer: 1,
+    why: 'Immutability means methods cannot change a String — but += reassigns s to a brand-new String object "ab". Reassignment is always allowed.'
+  },
+  {
+    unit: 'U2',
+    question: 'What does <code>Integer.parseInt("42")</code> return?',
+    code: '',
+    choices: ['The String "42"', 'The int 42', 'The double 42.0', 'It causes a compile error'],
+    answer: 1,
+    why: 'parseInt converts a String of digits into the corresponding int value — useful when input arrives as text.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is <code>Integer.MAX_VALUE</code>?',
+    code: '',
+    choices: [
+      'The largest value an int can store',
+      'The largest value a double can store',
+      'The number of bits in an int',
+      'A method that rounds values up'
+    ],
+    answer: 0,
+    why: 'Integer.MAX_VALUE is the upper endpoint of the int range. Exceeding it causes overflow rather than an error.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is the output?',
+    code: 'String s = null;\ns = "hi";\nSystem.out.println(s.length());',
+    choices: ['A NullPointerException occurs', '0', '2', 'The code does not compile'],
+    answer: 2,
+    why: 's is null only temporarily. By the time length() is called, s refers to a real String of length 2.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is returned by <code>"hello".indexOf("l")</code>?',
+    code: '',
+    choices: ['<code>3</code>', '<code>2</code>', '<code>-1</code>', '<code>0</code>'],
+    answer: 1,
+    why: 'indexOf returns the FIRST occurrence. h0 e1 l2 — the first l is at index 2, even though another appears at 3.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is returned by <code>"mississippi".indexOf("ssi")</code>?',
+    code: '',
+    choices: ['<code>3</code>', '<code>-1</code>', '<code>2</code>', '<code>5</code>'],
+    answer: 2,
+    why: 'm0 i1 s2 s3 i4 — the substring "ssi" first begins at index 2.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is returned by <code>s.substring(0, s.length())</code> for any non-null String s?',
+    code: '',
+    choices: ['The entire string s', 'An empty string', 'Everything except the last character', 'A StringIndexOutOfBoundsException occurs'],
+    answer: 0,
+    why: 'Index length() is one past the end, but as the EXCLUDED end index it is legal — the result is the whole string.'
+  },
+  {
+    unit: 'U2',
+    question: 'What happens when this code runs?',
+    code: 'String s = "abc";\nSystem.out.println(s.substring(1, 5));',
+    choices: ['It prints bc', 'A StringIndexOutOfBoundsException occurs', 'It prints abc', 'The code does not compile'],
+    answer: 1,
+    why: 'Valid end indices go up to length() — here 3. Index 5 is out of range for a 3-character string.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is the value of <code>Math.abs(-7)</code>?',
+    code: '',
+    choices: ['<code>-7</code>', '<code>7</code>', '<code>7.0</code>', '<code>0</code>'],
+    answer: 1,
+    why: 'Math.abs(int x) returns the absolute value as an int: 7.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is the value of <code>Math.sqrt(25)</code>?',
+    code: '',
+    choices: ['<code>5</code>', '<code>5.0</code>', '<code>625</code>', '<code>12.5</code>'],
+    answer: 1,
+    why: 'Math.sqrt always returns a double, even for perfect squares: 5.0 rather than the int 5.'
+  },
+  {
+    unit: 'U2',
+    question: 'Which value is NOT a possible result of <code>(int)(Math.random() * 10)</code>?',
+    code: '',
+    choices: ['0', '9', '5', '10'],
+    answer: 3,
+    why: 'Math.random() is always less than 1.0, so scaling by 10 and truncating gives 0 through 9 — never 10.'
+  },
+  {
+    unit: 'U2',
+    question: 'Which range of values can <code>(int)(Math.random() * 5) + 5</code> produce?',
+    code: '',
+    choices: ['0 through 4', '5 through 9', '5 through 10', '1 through 5'],
+    answer: 1,
+    why: 'The scale factor 5 gives 0–4; the shift of +5 moves the range to 5–9. The count is 5 values and the start is 5.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is the value of <code>result</code>?',
+    code: 'String a = new String("hi");\nString b = new String("hi");\nboolean result = a == b;',
+    choices: ['<code>true</code>', '<code>false</code>', 'The code does not compile', 'It depends on the contents'],
+    answer: 1,
+    why: 'Each new creates a distinct object, so the references differ even though the contents match. == compares references, not contents.'
+  },
+  {
+    unit: 'U2',
+    question: 'What kind of value does <code>"Zebra".compareTo("apple")</code> return?',
+    code: '',
+    choices: ['A negative value', 'A positive value', 'Zero', 'The method does not compile'],
+    answer: 0,
+    why: 'compareTo uses Unicode ordering, where uppercase letters come before lowercase. Z precedes a, so the result is negative — a classic trap.'
   },
   {
     unit: 'U3',
@@ -2250,6 +2362,227 @@ const quizData = [
     ],
     answer: 0,
     why: 'De Morgan: negate each part and flip || to &&. !(x &gt; 3) is x &lt;= 3, and !(x &lt; -3) is x &gt;= -3.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the value of <code>b</code> after this statement?',
+    code: 'int x = 7;\nboolean b = x &gt; 5 &amp;&amp; x % 2 == 1;',
+    choices: ['<code>true</code>', '<code>false</code>', 'The code does not compile', 'It depends on short-circuit evaluation'],
+    answer: 0,
+    why: 'x &gt; 5 is true, and x % 2 == 1 is true because 7 is odd. true && true is true.'
+  },
+  {
+    unit: 'U3',
+    question: 'Which expression is equivalent to <code>!(x != 4)</code>?',
+    code: '',
+    choices: ['<code>x == 4</code>', '<code>x != 4</code>', '<code>x = 4</code>', '<code>x &lt;&gt; 4</code>'],
+    answer: 0,
+    why: 'Negating != gives ==. Note that = is assignment, not comparison, and &lt;&gt; is not a Java operator.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the output?',
+    code: 'int n = 95;\nif (n &gt;= 70) {\n    System.out.println("passing");\n} else if (n &gt;= 90) {\n    System.out.println("honors");\n}',
+    choices: ['honors', 'passing', 'passing then honors', 'Nothing is printed'],
+    answer: 1,
+    why: 'The first true condition wins: 95 &gt;= 70 is true, so the chain exits before ever checking the honors branch. Order matters in if-else-if chains.'
+  },
+  {
+    unit: 'U3',
+    question: 'Which condition correctly tests whether <code>x</code> is between 1 and 10 inclusive?',
+    code: '',
+    choices: [
+      '<code>1 &lt;= x &lt;= 10</code>',
+      '<code>x &gt;= 1 || x &lt;= 10</code>',
+      '<code>x &gt;= 1 &amp;&amp; x &lt;= 10</code>',
+      '<code>x &gt; 1 &amp;&amp; x &lt; 10</code>'
+    ],
+    answer: 2,
+    why: 'Both ends must hold, so && is required. Chained comparison like 1 &lt;= x &lt;= 10 is a classic error — Java does not allow it.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the value of <code>5 &gt; 3 &amp;&amp; 2 &gt; 4</code>?',
+    code: '',
+    choices: ['<code>true</code>', '<code>false</code>', 'The expression does not compile', 'It depends on evaluation order'],
+    answer: 1,
+    why: '2 > 4 is false, and && requires both sides true. One false operand makes the whole expression false.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the value of <code>!(5 == 5)</code>?',
+    code: '',
+    choices: ['<code>true</code>', '<code>false</code>', '<code>0</code>', 'The expression does not compile'],
+    answer: 1,
+    why: '5 == 5 is true, and ! negates it to false.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the value of <code>!true || true &amp;&amp; false</code>?',
+    code: '',
+    choices: ['<code>true</code>', '<code>false</code>', 'The expression does not compile', 'It cannot be determined'],
+    answer: 1,
+    why: 'Precedence: ! binds first (!true = false), then && (true && false = false), then || (false || false = false).'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the output?',
+    code: 'int x = 2;\nif (x > 5) {\n    System.out.println("yes");\n}\nSystem.out.println("done");',
+    choices: ['yes, then done', 'done only', 'yes only', 'Nothing prints'],
+    answer: 1,
+    why: 'x > 5 is false, so "yes" is skipped. There is no else, and "done" prints unconditionally.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the output?',
+    code: 'int x = 15;\nif (x > 10) {\n    if (x > 20) {\n        System.out.println("A");\n    } else {\n        System.out.println("B");\n    }\n} else {\n    System.out.println("C");\n}',
+    choices: ['<code>A</code>', '<code>B</code>', '<code>C</code>', 'A then B'],
+    answer: 1,
+    why: '15 > 10 enters the outer if, but 15 > 20 is false, so the inner else prints B.'
+  },
+  {
+    unit: 'U3',
+    question: 'Which condition is true exactly when <code>age</code> is a teenager (13 through 19 inclusive)?',
+    code: '',
+    choices: [
+      '<code>age &gt; 13 &amp;&amp; age &lt; 19</code>',
+      '<code>age &gt;= 13 &amp;&amp; age &lt;= 19</code>',
+      '<code>age &gt;= 13 || age &lt;= 19</code>',
+      '<code>age &gt; 13 || age &lt; 19</code>'
+    ],
+    answer: 1,
+    why: 'Inclusive bounds need >= and <= joined by &&. The || versions are true for nearly every number.'
+  },
+  {
+    unit: 'U3',
+    question: 'Which condition is true when <code>x</code> falls OUTSIDE the range 0 to 100 inclusive?',
+    code: '',
+    choices: [
+      '<code>x &lt; 0 || x &gt; 100</code>',
+      '<code>x &lt; 0 &amp;&amp; x &gt; 100</code>',
+      '<code>x &lt;= 0 || x &gt;= 100</code>',
+      '<code>!(x &lt; 0 || x &gt; 100)</code>'
+    ],
+    answer: 0,
+    why: 'Outside means below 0 OR above 100 — && version can never be true. The || option uses strict comparisons so boundaries stay "inside".'
+  },
+  {
+    unit: 'U3',
+    question: 'Which expression is equivalent to <code>!(x &gt; 5 &amp;&amp; y &lt; 3)</code>?',
+    code: '',
+    choices: [
+      '<code>x &lt;= 5 || y &gt;= 3</code>',
+      '<code>x &lt;= 5 &amp;&amp; y &gt;= 3</code>',
+      '<code>x &lt; 5 || y &gt; 3</code>',
+      '<code>!(x &gt; 5) &amp;&amp; !(y &lt; 3)</code>'
+    ],
+    answer: 0,
+    why: 'De Morgan: distribute !, flip && to ||, and negate each comparison — > becomes <=, < becomes >=.'
+  },
+  {
+    unit: 'U3',
+    question: 'Why is this condition safe even when <code>s</code> is null?',
+    code: 'if (s != null && s.length() > 0) { ... }',
+    choices: [
+      'Java checks the right side first',
+      'Short-circuit evaluation skips s.length() when s is null',
+      'null Strings have length 0',
+      'The exception is caught automatically'
+    ],
+    answer: 1,
+    why: '&& short-circuits: when s != null is false, the second condition never runs, so no NullPointerException occurs.'
+  },
+  {
+    unit: 'U3',
+    question: 'What happens with this version when <code>s</code> is null?',
+    code: 'if (s.length() > 0 && s != null) { ... }',
+    choices: [
+      'Nothing — it behaves the same as the reversed version',
+      'A NullPointerException occurs',
+      'The condition evaluates to false safely',
+      'The code does not compile'
+    ],
+    answer: 1,
+    why: 'The null check now comes second. Java evaluates left to right, so s.length() runs on null and crashes before the check helps.'
+  },
+  {
+    unit: 'U3',
+    question: 'Which expression correctly tests whether <code>n</code> is ODD, including negative values?',
+    code: '',
+    choices: [
+      '<code>n % 2 == 1</code>',
+      '<code>n % 2 != 0</code>',
+      '<code>n % 2 == -1</code>',
+      '<code>n / 2 != 0</code>'
+    ],
+    answer: 1,
+    why: 'Java remainder keeps the dividend\u2019s sign: -3 % 2 is -1, not 1. So n % 2 == 1 misses negative odds; != 0 catches all of them.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is stored in <code>b</code> when <code>x</code> is 3?',
+    code: 'boolean b = x > 5;',
+    choices: ['<code>true</code>', '<code>false</code>', 'The code does not compile', '<code>3</code>'],
+    answer: 1,
+    why: 'A comparison produces a boolean, which can be stored in a boolean variable. 3 > 5 is false.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the output when <code>score = 90</code>?',
+    code: 'if (score >= 90) {\n    System.out.println("A");\n} else if (score >= 80) {\n    System.out.println("B");\n} else {\n    System.out.println("C");\n}',
+    choices: ['<code>A</code>', '<code>B</code>', '<code>A</code> then <code>B</code>', '<code>C</code>'],
+    answer: 0,
+    why: '90 satisfies the first condition (>= is inclusive), so only A prints — later conditions are never checked.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the output?',
+    code: 'int x = 5;\nif (x > 0) {\n    System.out.print("pos");\n}\nif (x > 3) {\n    System.out.print("big");\n}',
+    choices: ['pos only', 'big only', 'posbig', 'Nothing prints'],
+    answer: 2,
+    why: 'These are two INDEPENDENT ifs, not a chain — both conditions are checked and both are true, printing pos then big.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is wrong with this condition?',
+    code: 'if (name == "admin") { ... }',
+    choices: [
+      'Nothing — it correctly compares String contents',
+      '== compares references, not contents; use name.equals("admin")',
+      'Strings cannot appear in if conditions',
+      'The parentheses are misplaced'
+    ],
+    answer: 1,
+    why: 'For objects, == tests whether two references point to the same object. Content comparison requires equals.'
+  },
+  {
+    unit: 'U3',
+    question: 'If <code>a.compareTo(b) &lt; 0</code> is true, what does it mean?',
+    code: '',
+    choices: [
+      'a is longer than b',
+      'a comes before b in lexicographic order',
+      'a and b are equal',
+      'a comes after b in lexicographic order'
+    ],
+    answer: 1,
+    why: 'Negative means a precedes b. Mnemonic: a - b < 0 means a is "less than" (before) b.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the output?',
+    code: 'int x = 12;\nif (x % 2 == 0) {\n    if (x % 3 == 0) {\n        System.out.println("div6");\n    } else {\n        System.out.println("div2not3");\n    }\n} else {\n    System.out.println("odd");\n}',
+    choices: ['<code>div2not3</code>', '<code>div6</code>', '<code>odd</code>', 'div6 then odd'],
+    answer: 1,
+    why: '12 is even, and 12 % 3 is 0, so the inner if prints div6 — a number divisible by both 2 and 3.'
+  },
+  {
+    unit: 'U3',
+    question: 'How many branches of an if-else-if chain can execute in a single run?',
+    code: '',
+    choices: ['All that have true conditions', 'At most one', 'Always two', 'All of them'],
+    answer: 1,
+    why: 'The first true condition runs and the rest are skipped — even if several conditions would have been true.'
   },
   {
     unit: 'U4',
@@ -2332,88 +2665,174 @@ const quizData = [
     why: 'x takes values 1, 2, 4, 8, 16, 32, 64, 128. The loop stops once x is 128, the first power of two that is not below 100.'
   },
   {
-    unit: 'U5',
-    question: 'Which line is a valid constructor header for a class named <code>Student</code>?',
-    code: '',
+    unit: 'U4',
+    question: 'Which for loop is equivalent to this while loop?',
+    code: 'int i = 0;\nwhile (i &lt; 5) {\n    System.out.println(i);\n    i++;\n}',
     choices: [
-      '<code>public void Student(String name)</code>',
-      '<code>public Student(String name)</code>',
-      '<code>public student(String name)</code>',
-      '<code>public static Student(String name)</code>'
-    ],
-    answer: 1,
-    why: 'A constructor uses the exact class name (capitalized) and has no return type. void would make it a method.'
-  },
-  {
-    unit: 'U5',
-    question: 'What is the best encapsulation choice for instance variables?',
-    code: '',
-    choices: ['Declare them public', 'Declare them private', 'Declare them static', 'Declare them inside every method'],
-    answer: 1,
-    why: 'Private instance variables hide implementation details. Public methods control appropriate access.'
-  },
-  {
-    unit: 'U5',
-    question: 'What is the output when this method is called as shown?',
-    code: 'public static void change(int x) {\n    x = 99;\n}\n\nint value = 5;\nchange(value);\nSystem.out.println(value);',
-    choices: ['99', '5', '0', 'The code does not compile'],
-    answer: 1,
-    why: 'Primitive arguments are copied. Changing the parameter x does not change value in the caller.'
-  },
-  {
-    unit: 'U5',
-    question: 'A method receives an object reference as a parameter and mutates the object. What can the caller observe?',
-    code: '',
-    choices: [
-      'The mutation is never visible because Java copies every object',
-      'The caller\'s reference becomes null',
-      'The object is automatically cloned before the method runs',
-      'The mutation can be visible because both references point to the same object'
-    ],
-    answer: 3,
-    why: 'The reference is copied, not the object. Both references refer to the same object during the method call.'
-  },
-  {
-    unit: 'U5',
-    question: 'Why can\'t a static method directly access an instance variable?',
-    code: '',
-    choices: [
-      'Instance variables are always final',
-      'Static methods can only return void',
-      'A static method has no current object or this reference',
-      'Instance variables exist only inside constructors'
+      '<code>for (int i = 1; i &lt; 5; i++)</code>',
+      '<code>for (int i = 0; i &lt;= 5; i++)</code>',
+      '<code>for (int i = 0; i &lt; 5; i++)</code>',
+      '<code>for (int i = 0; i &lt; 5;)</code>'
     ],
     answer: 2,
-    why: 'Static methods belong to the class rather than a particular object, so there is no implicit object whose state can be accessed.'
+    why: 'Same initialization, condition, body, and update. The first starts at 1, the second runs 6 times, and the last never increments — an infinite loop.'
   },
   {
-    unit: 'U5',
-    question: 'In a constructor, what does <code>this.name = name;</code> usually mean?',
-    code: '',
-    choices: [
-      'Assign the instance variable to the parameter',
-      'Create a new object named name',
-      'Call a static method named name',
-      'Assign the parameter to the instance variable'
-    ],
-    answer: 3,
-    why: 'The parameter shadows the instance variable. this.name refers to the current object\'s attribute.'
-  },
-  {
-    unit: 'U5',
-    question: 'If a constructor never assigns a <code>private int count;</code> instance variable, what value does it have after construction?',
-    code: '',
-    choices: ['<code>null</code>', '<code>0</code>', 'Undefined — constructors must assign every variable', 'It depends on which constructor is used'],
+    unit: 'U4',
+    question: 'What is the final value of <code>count</code>?',
+    code: 'int count = 0;\nfor (int i = 1; i &lt;= 10; i++) {\n    if (i % 2 == 0) {\n        count++;\n    }\n}',
+    choices: ['10', '5', '2', '25'],
     answer: 1,
-    why: 'Instance variables receive default values automatically: 0 for int, 0.0 for double, false for boolean, null for reference types.'
+    why: 'The even values 2, 4, 6, 8, 10 pass the test — five increments.'
   },
   {
-    unit: 'U5',
-    question: 'What is the output?',
-    code: 'public class Counter {\n    private static int total = 0;\n\n    public Counter() {\n        total++;\n    }\n\n    public static int getTotal() {\n        return total;\n    }\n}\n\nCounter a = new Counter();\nCounter b = new Counter();\nCounter c = new Counter();\nSystem.out.println(Counter.getTotal());',
-    choices: ['1', '0', '3', 'A different value for each object'],
+    unit: 'U4',
+    question: 'What is the final value of <code>count</code>?',
+    code: 'String s = "banana";\nint count = 0;\nfor (int i = 0; i &lt; s.length(); i++) {\n    if (s.substring(i, i + 1).equals("a")) {\n        count++;\n    }\n}',
+    choices: ['2', '6', '3', '1'],
     answer: 2,
-    why: 'A static variable is shared by the whole class. Each of the three constructor calls increments the one shared total.'
+    why: 'The letter a appears at indices 1, 3, and 5 of "banana" — three times.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is printed?',
+    code: 'for (int i = 1; i &lt;= 2; i++) {\n    for (int j = 1; j &lt;= 2; j++) {\n        System.out.print(i + "" + j + " ");\n    }\n}',
+    choices: ['11 12 21 22', '11 22 11 22', '12 12 12 12', '11 21 12 22'],
+    answer: 0,
+    why: 'The inner loop finishes completely for each outer iteration: i=1 gives 11, 12; i=2 gives 21, 22.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is the final value of <code>n</code>?',
+    code: 'int n = 10;\nwhile (n &gt; 3) {\n    n -= 4;\n}',
+    choices: ['-2', '2', '6', 'The loop is infinite'],
+    answer: 1,
+    why: 'n goes 10 → 6 → 2. When n is 2 the condition fails, so no further subtraction happens.'
+  },
+  {
+    unit: 'U4',
+    question: 'What does this loop print?',
+    code: 'for (int i = 1; i < 5; i++) {\n    System.out.print(i + " ");\n}',
+    choices: ['<code>1 2 3 4 5</code>', '<code>1 2 3 4</code>', '<code>0 1 2 3 4</code>', '<code>2 3 4 5</code>'],
+    answer: 1,
+    why: 'Starts at 1, runs while i < 5 — so 5 is excluded. Prints 1 2 3 4.'
+  },
+  {
+    unit: 'U4',
+    question: 'How many times does this loop body execute?',
+    code: 'for (int i = 0; i <= 5; i++) { ... }',
+    choices: ['5', '6', '4', 'Infinite'],
+    answer: 1,
+    why: '<= is inclusive: i takes values 0,1,2,3,4,5 — six iterations. Off-by-one trap.'
+  },
+  {
+    unit: 'U4',
+    question: 'What does this loop print?',
+    code: 'for (int i = 10; i > 0; i -= 3) {\n    System.out.print(i + " ");\n}',
+    choices: ['<code>10 7 4 1</code>', '<code>10 7 4 1 0</code>', '<code>7 4 1</code>', '<code>10 7 4</code>'],
+    answer: 0,
+    why: 'Counts down by 3 while i > 0: 10, 7, 4, 1. The next value -2 fails the test, and 0 is never printed.'
+  },
+  {
+    unit: 'U4',
+    question: 'What does this loop do?',
+    code: 'int i = 0;\nwhile (i != 10) {\n    i += 3;\n}',
+    choices: ['Stops after 4 iterations', 'Runs forever — i never equals 10', 'Stops when i passes 10', 'Does not compile'],
+    answer: 1,
+    why: 'i takes values 0, 3, 6, 9, 12, 15... — it jumps right past 10. != tests are dangerous with steps that skip the target.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is the final value of <code>prod</code>?',
+    code: 'int prod = 1;\nfor (int i = 1; i <= 4; i++) {\n    prod *= i;\n}',
+    choices: ['10', '24', '4', '1'],
+    answer: 1,
+    why: 'Multiplicative accumulator: 1 × 1 × 2 × 3 × 4 = 24 (4 factorial).'
+  },
+  {
+    unit: 'U4',
+    question: 'How many times does this loop body execute?',
+    code: 'for (int i = 5; i < 2; i++) { ... }',
+    choices: ['3', 'Once', 'Zero', 'Infinite'],
+    answer: 2,
+    why: 'The condition i < 2 is false immediately (5 < 2 fails), so the body never runs. Loops can execute zero times.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is in <code>result</code> after this code?',
+    code: 'String result = "";\nfor (int i = 0; i < 3; i++) {\n    result += "ab";\n}',
+    choices: ['<code>"ab"</code>', '<code>"ababab"</code>', '<code>"abab"</code>', '<code>"aaabbb"</code>'],
+    answer: 1,
+    why: 'Each of the 3 iterations appends "ab": ab, abab, ababab. Building Strings by += in a loop is a standard pattern.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is in <code>out</code> after this code?',
+    code: 'String s = "hello";\nString out = "";\nfor (int i = 0; i < s.length(); i += 2) {\n    out += s.substring(i, i + 1);\n}',
+    choices: ['<code>"hlo"</code>', '<code>"el"</code>', '<code>"hello"</code>', '<code>"helo"</code>'],
+    answer: 0,
+    why: 'Stepping i by 2 visits indices 0, 2, 4 — h, l, o — giving "hlo".'
+  },
+  {
+    unit: 'U4',
+    question: 'How many times does the inner body execute in total?',
+    code: 'for (int i = 0; i < 4; i++) {\n    for (int j = 0; j < 2; j++) {\n        // body\n    }\n}',
+    choices: ['4', '6', '8', '2'],
+    answer: 2,
+    why: 'Multiply: the inner loop runs 2 times for EACH of the 4 outer iterations — 8 total.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is the final value of <code>count</code>?',
+    code: 'int count = 0;\nfor (int i = 1; i <= 20; i++) {\n    if (i % 3 == 0) {\n        count++;\n    }\n}',
+    choices: ['7', '6', '3', '20'],
+    answer: 1,
+    why: 'Counts multiples of 3 from 1 to 20: 3, 6, 9, 12, 15, 18 — six values.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is the final value of <code>sum</code>?',
+    code: 'int n = 234;\nint sum = 0;\nwhile (n > 0) {\n    sum += n % 10;\n    n /= 10;\n}',
+    choices: ['234', '9', '5', '24'],
+    answer: 1,
+    why: 'The classic digit-extraction loop: peels 4, then 3, then 2 — sum = 4 + 3 + 2 = 9.'
+  },
+  {
+    unit: 'U4',
+    question: 'The goal is to print 1 through 10 inclusive. What is wrong?',
+    code: 'for (int i = 1; i < 10; i++) {\n    System.out.println(i);\n}',
+    choices: [
+      'It prints 0 through 9',
+      'It misses 10 — the condition excludes it',
+      'It runs infinitely',
+      'Nothing is wrong'
+    ],
+    answer: 1,
+    why: 'i < 10 stops at 9. To include 10, use i <= 10 or i < 11. Textbook off-by-one.'
+  },
+  {
+    unit: 'U4',
+    question: 'What does this loop print?',
+    code: 'int i = 5;\nwhile (i >= 0) {\n    System.out.print(i + " ");\n    i--;\n}',
+    choices: ['<code>5 4 3 2 1</code>', '<code>5 4 3 2 1 0</code>', '<code>4 3 2 1 0</code>', 'It runs forever'],
+    answer: 1,
+    why: '>= 0 includes the 0 iteration: prints 5 down through 0, then i becomes -1 and the loop stops.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is the final value of <code>x</code>?',
+    code: 'int x = 0;\nfor (int i = 1; i <= 3; i++) {\n    x += i * i;\n}',
+    choices: ['6', '9', '14', '36'],
+    answer: 2,
+    why: 'Adds the squares: 1 + 4 + 9 = 14. The 36 distractor is squaring the sum instead of summing the squares.'
+  },
+  {
+    unit: 'U4',
+    question: 'What does this loop do?',
+    code: 'for (int i = 0; i < 10; i--) {\n    System.out.println(i);\n}',
+    choices: ['Prints 0 through 9', 'Prints nothing', 'Runs effectively forever', 'Does not compile'],
+    answer: 2,
+    why: 'i decreases away from the bound, so i < 10 stays true — an infinite loop from a wrong-direction update.'
   },
   {
     unit: 'U6',
@@ -2533,7 +2952,159 @@ const quizData = [
     choices: ['1', '99', '0', 'The code does not compile'],
     answer: 1,
     why: 'The parameter receives a copy of the reference to the same array, so modifying arr[0] modifies the caller\'s array.'
-  }
+  },
+  {
+    unit: 'U6',
+    question: 'Which line correctly declares and creates an array of 10 ints?',
+    code: '',
+    choices: [
+      '<code>int[] arr = int[10];</code>',
+      '<code>int[] arr = new int[10];</code>',
+      '<code>int[] arr = new int(10);</code>',
+      '<code>new int[10] arr;</code>'
+    ],
+    answer: 1,
+    why: 'Array creation needs the new keyword and square brackets with the size: new int[10]. Parentheses are for constructors, not arrays.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is the value of <code>nums.length</code> after <code>int[] nums = {5, 10, 15};</code>?',
+    code: '',
+    choices: ['2', '4', '3', 'It depends on the values stored'],
+    answer: 2,
+    why: 'An initializer list creates exactly as many slots as there are values — three in this case.'
+  },
+  {
+    unit: 'U6',
+    question: 'What does the array contain after this code runs?',
+    code: 'int[] nums = {1, 2, 3, 4};\nfor (int i = 0; i &lt; nums.length - 1; i++) {\n    nums[i] = nums[i + 1];\n}',
+    choices: ['{2, 3, 4, 4}', '{2, 3, 4, 1}', '{1, 2, 3, 4}', '{4, 1, 2, 3}'],
+    answer: 0,
+    why: 'Each slot copies the value to its right: 2, 3, 4 shift left. The last slot is never overwritten, so 4 remains — a duplicated final element.'
+  },
+  {
+    unit: 'U6',
+    question: 'What does <code>arr[arr.length - 1]</code> access?',
+    code: '',
+    choices: [
+      'The last element of the array',
+      'One past the last element — an exception',
+      'The first element of the array',
+      'The length of the array'
+    ],
+    answer: 0,
+    why: 'Because indexing starts at 0, the final valid index is length - 1. This expression appears constantly in array loops.'
+  },
+  {
+    unit: 'U6',
+    question: 'Using the standard linear search, what is returned by <code>search(new int[]{4, 8, 15}, 7)</code>?',
+    code: 'public static int search(int[] arr, int target) {\n    for (int i = 0; i &lt; arr.length; i++) {\n        if (arr[i] == target) {\n            return i;\n        }\n    }\n    return -1;\n}',
+    choices: ['<code>0</code>', '<code>-1</code>', '<code>7</code>', 'An exception occurs'],
+    answer: 1,
+    why: '7 is not in the array, so the loop finishes without returning and the method reaches the conventional not-found value, -1.'
+  },
+  {
+    unit: 'U6',
+    question: 'What happens when this code runs?',
+    code: 'int[] a = new int[5];\na[5] = 1;',
+    choices: ['a[5] stores 1', 'An ArrayIndexOutOfBoundsException occurs', 'The array grows to hold 6 elements', 'The code does not compile'],
+    answer: 1,
+    why: 'A 5-element array has valid indices 0–4. Index 5 is exactly one past the end — the most common array bug.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is <code>maxIndex</code> after this code?',
+    code: 'int[] nums = {3, 9, 4, 9, 1};\nint maxIndex = 0;\nfor (int i = 1; i < nums.length; i++) {\n    if (nums[i] > nums[maxIndex]) {\n        maxIndex = i;\n    }\n}',
+    choices: ['<code>1</code>', '<code>3</code>', '<code>9</code>', '<code>4</code>'],
+    answer: 0,
+    why: 'The strict > means the FIRST occurrence of the max wins: index 1 gets 9 first, and the tie at index 3 does not replace it.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is the value of <code>a[0]</code> after this code?',
+    code: 'int[] a = {1, 2, 3};\nint[] b = new int[3];\nfor (int i = 0; i < a.length; i++) {\n    b[i] = a[i];\n}\nb[0] = 99;',
+    choices: ['<code>99</code>', '<code>1</code>', '<code>0</code>', 'An exception occurs'],
+    answer: 1,
+    why: 'This copies VALUES element-by-element — a and b are independent arrays. Contrast with int[] b = a, which would alias the same array.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is the final value of <code>count</code>?',
+    code: 'int[] nums = {-2, 3, -1, 0, -5};\nint count = 0;\nfor (int n : nums) {\n    if (n < 0) {\n        count++;\n    }\n}',
+    choices: ['2', '3', '5', '0'],
+    answer: 1,
+    why: 'Negatives are -2, -1, -5 — three values. The 0 is not less than 0.'
+  },
+  {
+    unit: 'U6',
+    question: 'Which loop correctly prints every element of <code>nums</code> with no exception?',
+    code: '',
+    choices: [
+      '<code>for (int i = 0; i &lt;= nums.length; i++)</code>',
+      '<code>for (int i = 0; i &lt; nums.length; i++)</code>',
+      '<code>for (int i = 1; i &lt; nums.length; i++)</code>',
+      '<code>for (int i = 1; i &lt;= nums.length; i++)</code>'
+    ],
+    answer: 1,
+    why: 'Indices run 0 through length-1, so the condition must be i < length. <= length crashes on the last iteration; starting at 1 skips index 0.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is the value of <code>result</code>?',
+    code: 'String[] words = {"hi", "yo"};\nint result = words[0].length();',
+    choices: ['<code>2</code>', '<code>0</code>', 'A NullPointerException occurs', 'The code does not compile'],
+    answer: 0,
+    why: 'words[0] is a real String "hi", so calling length() is safe and returns 2. Array of objects — the elements are still objects.'
+  },
+  {
+    unit: 'U6',
+    question: 'What does <code>nums</code> contain after this code?',
+    code: 'int[] nums = {1, 2, 3, 4};\nfor (int i = 0; i < nums.length; i++) {\n    if (nums[i] % 2 == 0) {\n        nums[i] = 0;\n    }\n}',
+    choices: ['<code>{1, 0, 3, 0}</code>', '<code>{1, 3}</code>', '<code>{0, 2, 0, 4}</code>', '<code>{1, 2, 3, 4}</code>'],
+    answer: 0,
+    why: 'An indexed loop can modify elements. Evens at indices 1 and 3 are zeroed: {1, 0, 3, 0}.'
+  },
+  {
+    unit: 'U6',
+    question: 'What are the default values in <code>boolean[] flags = new boolean[2];</code>?',
+    code: '',
+    choices: ['<code>true</code>', '<code>false</code>', '<code>null</code>', '<code>0</code>'],
+    answer: 1,
+    why: 'Default by type: numeric → 0, boolean → false, object references → null.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is the value of <code>result</code>?',
+    code: 'int[] a = {1, 2};\nint[] b = {1, 2};\nboolean result = a == b;',
+    choices: ['<code>true</code>', '<code>false</code>', 'The code does not compile', 'An exception occurs'],
+    answer: 1,
+    why: 'Two separate array objects with equal contents are still different objects. == compares references — there is no built-in contents comparison for arrays.'
+  },
+  {
+    unit: 'U6',
+    question: 'What happens when this code runs?',
+    code: 'int[] nums = {2, 4, 6};\nint sum = 0;\nfor (int i = 0; i <= nums.length; i++) {\n    sum += nums[i];\n}',
+    choices: ['sum becomes 12', 'An ArrayIndexOutOfBoundsException occurs', 'sum becomes 6', 'The code does not compile'],
+    answer: 1,
+    why: '<= length iterates one step too far — the final access nums[3] is out of bounds and crashes.'
+  },
+  {
+    unit: 'U6',
+    question: 'What does this loop print?',
+    code: 'int[] nums = {5, 10, 15, 20, 25};\nfor (int i = nums.length - 1; i >= 0; i -= 2) {\n    System.out.print(nums[i] + " ");\n}',
+    choices: ['<code>25 15 5</code>', '<code>5 15 25</code>', '<code>25 20 15 10 5</code>', '<code>25 15</code>'],
+    answer: 0,
+    why: 'Starts at the last index and steps back by 2: indices 4, 2, 0 — values 25, 15, 5.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is the output?',
+    code: 'int[] nums = {3, 1, 4, 1, 5};\nint min = nums[0];\nfor (int n : nums) {\n    if (n < min) {\n        min = n;\n    }\n}\nSystem.out.println(min);',
+    choices: ['<code>3</code>', '<code>1</code>', '<code>5</code>', '<code>0</code>'],
+    answer: 1,
+    why: 'Enhanced-for min scan: min updates to 1, the smallest value. Seeding from nums[0] — not 0 — is what makes it correct.'
+  },
+
 ];
 
 const quizQuestions = document.getElementById('quizQuestions');
@@ -2563,25 +3134,35 @@ function shuffle(arr) {
 
 function renderQuiz() {
   const filter = quizFilter.value;
-  renderedSet = filter === 'all'
-    ? quizData.map((_, i) => i)
-    : quizData.map((item, i) => item.unit === filter ? i : -1).filter(i => i !== -1);
+  if (filter === 'all') {
+    renderedSet = quizData.map((_, i) => i);
+  } else if (filter === 'missed') {
+    renderedSet = quizData.map((item, i) => (quizState[i] !== null && quizState[i] !== item.answer) ? i : -1).filter(i => i !== -1);
+  } else {
+    renderedSet = quizData.map((item, i) => item.unit === filter ? i : -1).filter(i => i !== -1);
+  }
+  updateFilterLabels();
   document.getElementById('scoreTotal').textContent = renderedSet.length;
+  if (!renderedSet.length) {
+    quizQuestions.innerHTML = '<article class="quiz-question"><p class="muted">No missed questions — nice. Reset the quiz or pick another unit.</p></article>';
+    return;
+  }
   quizQuestions.innerHTML = renderedSet.map(qi => {
     const item = quizData[qi];
     const order = shuffle(item.choices.map((_, i) => i));
     const answered = quizState[qi] !== null;
     const codeBlock = item.code ? '<pre class="code"><code>' + item.code + '</code></pre>' : '';
+    const solved = quizState[qi] === item.answer;
     const choices = order.map((origIndex, displayIndex) => {
       let cls = 'choice';
-      if (answered) {
-        if (origIndex === item.answer) cls += ' correct';
-        else if (quizState[qi] === origIndex) cls += ' incorrect';
-      }
-      return '<button class="' + cls + '" type="button" data-q="' + qi + '" data-c="' + origIndex + '"' + (answered ? ' disabled' : '') + '>' + String.fromCharCode(65 + displayIndex) + '. ' + item.choices[origIndex] + '</button>';
+      let disabled = '';
+      if (solved && origIndex === item.answer) cls += ' correct';
+      if (!solved && quizState[qi] === origIndex) cls += ' incorrect';
+      if (solved || quizState[qi] === origIndex) disabled = ' disabled';
+      return '<button class="' + cls + '" type="button" data-q="' + qi + '" data-c="' + origIndex + '"' + disabled + '>' + String.fromCharCode(65 + displayIndex) + '. ' + item.choices[origIndex] + '</button>';
     }).join('');
     const explanation = answered
-      ? '<strong>' + (quizState[qi] === item.answer ? 'Correct. ' : 'Not quite. ') + '</strong>' + item.why
+      ? '<strong>' + (quizState[qi] === item.answer ? 'Correct. ' : 'Not quite — try again. ') + '</strong>' + item.why
       : '';
     return '<article class="quiz-question" id="question-' + qi + '">' +
       '<div class="quiz-meta"><span>Question ' + (qi + 1) + '</span><span>' + item.unit + '</span></div>' +
@@ -2592,6 +3173,20 @@ function renderQuiz() {
   }).join('');
 }
 renderQuiz();
+
+function updateFilterLabels() {
+  const counts = {};
+  let missed = 0;
+  quizData.forEach((item, i) => {
+    counts[item.unit] = (counts[item.unit] || 0) + 1;
+    if (quizState[i] !== null && quizState[i] !== item.answer) missed++;
+  });
+  Array.from(quizFilter.options).forEach(opt => {
+    if (!opt.dataset.base) opt.dataset.base = opt.textContent.replace(/ \(\d+\)$/, '');
+    const n = opt.value === 'all' ? quizData.length : opt.value === 'missed' ? missed : (counts[opt.value] || 0);
+    opt.textContent = opt.dataset.base + ' (' + n + ')';
+  });
+}
 
 function updateQuizScore() {
   const answered = renderedSet.filter(qi => quizState[qi] !== null).length;
@@ -2608,23 +3203,27 @@ quizQuestions.addEventListener('click', event => {
   if (!button) return;
   const qi = Number(button.dataset.q);
   const ci = Number(button.dataset.c);
-  if (quizState[qi] !== null) return;
-
   const item = quizData[qi];
+  if (quizState[qi] === item.answer) return;
   const correct = ci === item.answer;
   quizState[qi] = ci;
   store.set('csa-quiz-state', JSON.stringify(quizState));
 
   const container = document.getElementById('question-' + qi);
   Array.from(container.querySelectorAll('.choice')).forEach(choiceButton => {
-    choiceButton.disabled = true;
     const orig = Number(choiceButton.dataset.c);
-    if (orig === item.answer) choiceButton.classList.add('correct');
-    if (orig === ci && !correct) choiceButton.classList.add('incorrect');
+    choiceButton.classList.remove('correct', 'incorrect');
+    if (correct) {
+      choiceButton.disabled = true;
+      if (orig === item.answer) choiceButton.classList.add('correct');
+    } else if (orig === ci) {
+      choiceButton.disabled = true;
+      choiceButton.classList.add('incorrect');
+    }
   });
 
   const explain = document.getElementById('explain-' + qi);
-  explain.innerHTML = '<strong>' + (correct ? 'Correct. ' : 'Not quite. ') + '</strong>' + item.why;
+  explain.innerHTML = '<strong>' + (correct ? 'Correct. ' : 'Not quite — try again. ') + '</strong>' + item.why;
   explain.classList.add('show');
   updateQuizScore();
 });
@@ -2634,6 +3233,7 @@ document.getElementById('resetQuiz').addEventListener('click', () => {
   store.remove('csa-quiz-state');
   renderQuiz();
   updateQuizScore();
+  updateFilterLabels();
 });
 if (store.get('csa-quiz-filter')) {
   quizFilter.value = store.get('csa-quiz-filter');
