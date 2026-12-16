@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231f4e79%27/%3E%3Ctext x=%2732%27 y=%2741%27 font-family=%27monospace%27 font-size=%2724%27 text-anchor=%27middle%27 fill=%27white%27%3E%7B%20%7D%3C/text%3E%3C/svg%3E">
+<title>AP CSA Semester 1 Final Review</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-2: #eef1f5;
+    --text: #17202b;
+    --muted: #596575;
+    --line: #d7dee7;
+    --primary: #1f4e79;
+    --primary-strong: #173c5e;
+    --accent: #26735d;
+    --accent-soft: #e6f2ee;
+    --warn: #8a5a12;
+    --warn-soft: #fff4dd;
+    --danger: #a6384a;
+    --danger-soft: #fbe9ec;
+    --code-bg: #17202b;
+    --code-text: #f3f6fa;
+    --shadow: 0 1px 2px rgba(23, 32, 43, 0.06);
+    --radius: 10px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #11161d;
+    --surface: #18202a;
+    --surface-2: #222c38;
+    --text: #edf2f7;
+    --muted: #acb8c7;
+    --line: #344251;
+    --primary: #83b7e8;
+    --primary-strong: #b5d7f2;
+    --accent: #73c9ae;
+    --accent-soft: #1c3631;
+    --warn: #e5b76a;
+    --warn-soft: #3b301d;
+    --danger: #ec8fa0;
+    --danger-soft: #42242c;
+    --code-bg: #0d131a;
+    --code-text: #eef3f8;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+
+  .hero {
+    padding: 30px 0 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    border-top: 4px solid var(--primary);
+  }
+
+  .hero-card {
+    color: var(--text);
+    position: relative;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--surface-2);
+    color: var(--primary-strong);
+    font-weight: 750;
+    font-size: 0.78rem;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+  }
+
+  h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); max-width: 780px; letter-spacing: -0.028em; margin-top: 13px; color: var(--primary-strong); }
+  h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); letter-spacing: -0.018em; }
+  h3 { font-size: 1.12rem; }
+  h4 { font-size: 1rem; }
+  p { margin: 0; }
+
+  .hero-sub {
+    max-width: 800px;
+    margin-top: 10px;
+    font-size: 1.04rem;
+    color: var(--muted);
+  }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+
+  .btn {
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 9px 13px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .btn:hover { text-decoration: none; filter: brightness(0.98); }
+  .btn.primary, .btn.solid { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+  html[data-theme="dark"] .btn.primary, html[data-theme="dark"] .btn.solid { color: #08111b; }
+  .btn.ghost, .btn.outline { background: transparent; border-color: var(--line); color: var(--text); }
+  .btn.small { padding: 7px 10px; font-size: 0.88rem; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 8px 0;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav a {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 7px 9px;
+    border-radius: 6px;
+  }
+
+  .nav a:hover, .nav a.active {
+    color: var(--primary-strong);
+    background: var(--surface-2);
+    text-decoration: none;
+  }
+
+  .nav .spacer { flex: 1; }
+  .theme-toggle { flex: 0 0 auto; }
+
+  main { padding: 24px 0 54px; }
+  section { scroll-margin-top: 72px; margin: 30px 0; }
+  #class-drill { scroll-margin-top: 76px; }
+
+  .section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 15px;
+  }
+
+  .section-head p { color: var(--muted); max-width: 760px; margin-top: 5px; }
+
+  .grid { display: grid; gap: 14px; }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .grid > *,
+  .split > *,
+  .flashcard-shell > *,
+  .quiz-layout > *,
+  .card {
+    min-width: 0;
+  }
+
+  pre.code,
+  .table-wrap {
+    max-width: 100%;
+  }
+
+  .card h3 { margin-bottom: 8px; }
+  .card p + p { margin-top: 8px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.92rem; }
+
+  .unit-card { border-top: 3px solid var(--primary); }
+  .unit-card:nth-child(3n+2) { border-top-color: var(--accent); }
+  .unit-card:nth-child(3n) { border-top-color: var(--warn); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--primary-strong);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+
+  .pill.green { color: var(--accent); background: var(--accent-soft); }
+  .pill.orange { color: var(--warn); background: var(--warn-soft); }
+  .pill.red { color: var(--danger); background: var(--danger-soft); }
+
+  .unit-banner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 16px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--primary);
+    margin-bottom: 14px;
+  }
+
+  .unit-number {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: var(--primary);
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 850;
+  }
+
+  html[data-theme="dark"] .unit-number { color: #08111b; }
+
+  .weight { text-align: right; color: var(--muted); font-size: 0.88rem; }
+  .weight strong { display: block; color: var(--text); font-size: 1.04rem; }
+
+  .concept-list {
+    list-style: none;
+    padding: 0;
+    margin: 11px 0 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .concept-list li {
+    position: relative;
+    padding-left: 19px;
+  }
+
+  .concept-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .callout {
+    border-radius: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+
+  .callout.warn { background: var(--warn-soft); border-color: #e5c17c; }
+  .callout.danger { background: var(--danger-soft); border-color: #e7aab4; }
+  .callout.tip { background: var(--accent-soft); border-color: #9bcabb; }
+  html[data-theme="dark"] .callout.warn,
+  html[data-theme="dark"] .callout.danger,
+  html[data-theme="dark"] .callout.tip { border-color: var(--line); }
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  code, kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.91em;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+  }
+
+  pre.code {
+    margin: 13px 0 0;
+    padding: 13px 14px;
+    overflow-x: auto;
+    color: var(--code-text);
+    background: var(--code-bg);
+    border-radius: 8px;
+    line-height: 1.52;
+    border: 1px solid rgba(0,0,0,0.18);
+  }
+
+  pre.code code {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    padding: 0;
+    font-size: 0.88rem;
+  }
+
+  .output {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 9px 11px;
+    margin-top: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.89rem;
+  }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); }
+  th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--surface-2); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.045em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 13px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font-size: 0.92rem;
+  }
+
+  .check-item input { margin-top: 4px; accent-color: var(--primary); }
+  .check-item span { flex: 1; }
+
+  .progress-shell {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: var(--primary);
+    transition: width 0.25s ease;
+  }
+
+  .progress-line { display: flex; align-items: center; gap: 10px; margin-top: 11px; }
+  .progress-line .progress-shell { flex: 1; }
+  .progress-label { min-width: 48px; text-align: right; font-weight: 800; color: var(--muted); font-size: 0.88rem; }
+
+  details {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 13px;
+    background: var(--surface);
+  }
+
+  details + details { margin-top: 8px; }
+  summary { cursor: pointer; font-weight: 800; }
+  details p, details ul { margin: 9px 0 0; }
+
+  .flashcard-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .flashcard {
+    min-height: 280px;
+    border-radius: var(--radius);
+    padding: 22px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .flashcard:focus-visible, .btn:focus-visible, .choice:focus-visible {
+    outline: 3px solid rgba(31, 78, 121, 0.25);
+    outline-offset: 2px;
+  }
+
+  .flashcard .tag { align-self: flex-start; }
+  .flashcard-text { font-size: clamp(1.18rem, 2.4vw, 1.7rem); font-weight: 800; line-height: 1.3; margin: 20px 0; }
+  .flashcard-answer { color: var(--muted); font-size: 1rem; font-weight: 500; }
+  .flashcard-hint { color: var(--muted); font-size: 0.88rem; }
+  .flash-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  .side-panel { display: grid; gap: 12px; }
+  select {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+  }
+
+  .quiz-question {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    margin-bottom: 12px;
+  }
+
+  .quiz-question h3 { font-size: 1rem; line-height: 1.45; }
+  .quiz-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--muted); font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.035em; }
+  .choices { display: grid; gap: 7px; margin-top: 12px; }
+
+  .choice {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 9px 11px;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .choice:hover:not(:disabled) { border-color: var(--primary); }
+  .choice:disabled { cursor: default; opacity: 0.92; }
+  .choice.correct { background: var(--accent-soft); border-color: var(--accent); color: var(--text); font-weight: 750; }
+  .choice.incorrect { background: var(--danger-soft); border-color: var(--danger); }
+
+  .explain {
+    display: none;
+    margin-top: 11px;
+    padding: 10px 11px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  .explain.show { display: block; }
+
+  .score-card { position: sticky; top: 68px; }
+  .score-number { font-size: 2.1rem; font-weight: 850; letter-spacing: -0.025em; }
+  .quiz-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; align-items: start; }
+
+  .timeline { display: grid; gap: 13px; counter-reset: day; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 11px;
+    align-items: start;
+  }
+
+  .timeline-item::before {
+    counter-increment: day;
+    content: counter(day);
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 850;
+    background: var(--primary);
+    font-size: 0.9rem;
+  }
+
+  html[data-theme="dark"] .timeline-item::before { color: #08111b; }
+
+  .time-slot {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 800;
+    color: var(--primary-strong);
+    white-space: nowrap;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 36px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+
+  .back-top {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 7px;
+    display: none;
+    place-items: center;
+    z-index: 30;
+    box-shadow: var(--shadow);
+  }
+
+  .back-top.show { display: grid; }
+
+  @media (max-width: 900px) {
+    .grid.three, .grid.four, .grid.two, .split, .flashcard-shell, .quiz-layout { grid-template-columns: 1fr; }
+    .score-card { position: static; }
+    .unit-banner { grid-template-columns: auto 1fr; }
+    .weight { grid-column: 1 / -1; text-align: left; }
+  }
+
+  @media (max-width: 620px) {
+    .checklist { grid-template-columns: 1fr; }
+    .hero { padding-top: 24px; }
+    .section-head { display: block; }
+    .section-head .btn { margin-top: 10px; }
+    .flashcard { min-height: 260px; }
+    .time-slot { white-space: normal; }
+
+    #cram-plan table,
+    #cram-plan tbody,
+    #cram-plan tr,
+    #cram-plan td {
+      display: block;
+      width: 100%;
+    }
+
+    #cram-plan thead { display: none; }
+    #cram-plan tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    #cram-plan tr:last-child { border-bottom: 0; }
+    #cram-plan td { border-bottom: 0; padding: 4px 11px; }
+    #cram-plan td:nth-child(2)::before,
+    #cram-plan td:nth-child(3)::before {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+    }
+    #cram-plan td:nth-child(2)::before { content: "Task"; }
+    #cram-plan td:nth-child(3)::before { content: "Mastery check"; }
+  }
+
+  @media print {
+    body { background: white; color: black; }
+    .nav, .hero-actions, .flash-controls, .side-panel, .back-top, .btn, .quiz-layout .score-card { display: none !important; }
+    .hero { background: white; padding-top: 12px; }
+    .hero-card, .card, .unit-banner, .flashcard { box-shadow: none; border: 1px solid #bbb; }
+    .hero-card { color: black; background: white; }
+    .hero-sub { color: #333; }
+    section { break-inside: avoid-page; }
+    pre.code { color: black; background: #f4f4f4; border: 1px solid #ccc; }
+  }
+
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-card">
+      <span class="eyebrow">Test tomorrow · Units 1–6</span>
+      <h1>AP CSA Semester 1 Final Review</h1>
+      <p class="hero-sub">A concise, high-priority study guide for the first six units of AP CSA: primitive types, using objects, selection, iteration, writing classes, and arrays. Start with the timed plan, then use the quiz and flashcards for active recall.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#cram-plan">3-hour priority plan</a>
+        <a class="btn ghost" href="#cheat-sheet">Cheat sheet</a>
+        <a class="btn ghost" href="#quiz">Practice quiz</a>
+        <button class="btn ghost" type="button" id="printBtn">Print / save PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Study site navigation">
+  <div class="wrap nav-inner">
+    <a href="#cram-plan">Priority plan</a>
+    <a href="#cheat-sheet">Cheat sheet</a>
+    <a href="#unit1">Unit 1</a>
+    <a href="#unit2">Unit 2</a>
+    <a href="#unit3">Unit 3</a>
+    <a href="#unit4">Unit 4</a>
+    <a href="#unit5">Unit 5</a>
+    <a href="#unit6">Unit 6</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#final-prep">Final check</a>
+    <span class="spacer"></span>
+    <button class="btn small outline theme-toggle" type="button" id="themeToggle">Dark mode</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="cram-plan">
+    <div class="section-head">
+      <div>
+        <h2>If the test is tomorrow: 3-hour priority plan</h2>
+        <p>With limited time, do not reread the whole site. Work in this order, write code by hand, and spend the last part correcting mistakes.</p>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Timed plan</h3>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead><tr><th>Time</th><th>Task</th><th>Mastery check</th></tr></thead>
+              <tr><td class="time-slot">0:00–0:15</td><td>Scan the <a href="#cheat-sheet">cheat sheet</a> and <a href="#traps">common mistakes</a>.</td><td>Write the random-range formula, substring rule, array length rule, and both De Morgan's laws from memory.</td></tr>
+              <tr><td class="time-slot">0:15–0:55</td><td><a href="#unit6">Unit 6 Arrays</a>: creation, traversal, then the <a href="#array-drill">array-algorithm drill</a>. This is the newest material, so it is the least practiced.</td><td>Write the sum, maximum, count, and search patterns from memory without index mistakes.</td></tr>
+              <tr><td class="time-slot">0:55–1:05</td><td>Take a real break: drink water and step away from the screen.</td><td>Return on time.</td></tr>
+              <tr><td class="time-slot">1:05–1:45</td><td><a href="#unit4">Unit 4 Iteration</a>: loops, string algorithms, nested loops.</td><td>Trace loops exactly and write reverse-string, digit extraction, counting, and min/max patterns.</td></tr>
+              <tr><td class="time-slot">1:45–2:15</td><td><a href="#class-drill">Unit 5 Writing Classes</a>: complete the Book class drill without looking.</td><td>Write private instance variables, constructors, accessors, mutators, static members, and <code>this</code>.</td></tr>
+              <tr><td class="time-slot">2:15–2:35</td><td>Units 1–3 rapid pass: <a href="#unit1">integer division and casting</a>, <a href="#unit2">Strings</a>, <a href="#unit3">De Morgan and if tracing</a>.</td><td>Predict outputs and explain <code>substring</code>, <code>equals</code>, <code>null</code>, and short-circuiting.</td></tr>
+              <tr><td class="time-slot">2:35–3:00</td><td>Take the <a href="#quiz">practice quiz</a> — filter to Unit 6 first, then Unit 4. Redo every miss, then scan the <a href="#final-prep">final recall list</a>.</td><td>Explain why each correct answer is correct, not just which letter it is. Then stop and sleep.</td></tr>
+</tbody>
+          </table>
+        </div>
+      </div>
+      <aside class="grid" style="gap:14px">
+        <div class="callout tip">
+          <strong>Priority order</strong>
+          Arrays first because they are the newest unit — familiar but barely practiced. Iteration next because it carries the largest weighting and the hardest tracing questions. Writing classes third because class-writing tasks reward rehearsal. Units 1–3 last, as a rapid pass: they mostly support the others.
+        </div>
+        <div class="callout warn">
+          <strong>If you only have 2 hours</strong>
+          Use 30 minutes for arrays, 25 for iteration, 20 for writing classes, 20 for Units 1–3, 15 for the quiz, and 10 for the cheat sheet and common mistakes.
+        </div>
+        <div class="callout danger">
+          <strong>Do not</strong>
+          Do not copy notes passively, restart from page one, or sacrifice sleep for extra rereading. For a syntax-heavy test, sleep is usually worth more than another tired hour of review.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="cheat-sheet">
+    <div class="section-head">
+      <div>
+        <h2>High-yield cheat sheet</h2>
+        <p>Read actively: cover the answer column, recall it, then check.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Question</th><th>Instant answer</th></tr></thead>
+        <tbody>
+          <tr><td>Primitive types in AP CSA</td><td><code>int</code>, <code>double</code>, <code>boolean</code></td></tr>
+          <tr><td><code>7 / 2</code></td><td><code>3</code>, because both operands are <code>int</code></td></tr>
+          <tr><td><code>7 % 2</code></td><td><code>1</code>, the remainder</td></tr>
+          <tr><td>Casting <code>double</code> to <code>int</code></td><td>Truncates; it does <em>not</em> round</td></tr>
+          <tr><td>Random int from <code>min</code> to <code>max</code>, inclusive</td><td><code>(int)(Math.random() * (max - min + 1)) + min</code></td></tr>
+          <tr><td>String comparison</td><td>Use <code>s.equals(t)</code> for contents; <code>==</code> compares references</td></tr>
+          <tr><td>String indices</td><td>0 through <code>length() - 1</code>; <code>substring(a, b)</code> excludes index <code>b</code></td></tr>
+          <tr><td>Logical operator precedence</td><td><code>!</code>, then <code>&amp;&amp;</code>, then <code>||</code></td></tr>
+          <tr><td>De Morgan's laws</td><td><code>!(a &amp;&amp; b) ≡ !a || !b</code>; <code>!(a || b) ≡ !a &amp;&amp; !b</code></td></tr>
+          <tr><td><code>for</code> loop order</td><td>initialize once → check condition → body → update → repeat</td></tr>
+          <tr><td>Nested loop execution count</td><td>Inner loop finishes all iterations for each outer-loop iteration</td></tr>
+          <tr><td>Constructor rules</td><td>Same name as class, no return type, initializes object state</td></tr>
+          <tr><td>Encapsulation</td><td>Instance variables usually <code>private</code>; interactions through methods</td></tr>
+          <tr><td>Primitive parameter</td><td>Method receives a copy; caller's variable is unchanged</td></tr>
+          <tr><td>Object reference parameter</td><td>Method receives a copy of the reference to the same object; mutation can be visible</td></tr>
+          <tr><td><code>static</code> method limitation</td><td>No <code>this</code>; cannot directly use instance variables or instance methods</td></tr>
+          <tr><td>Array length</td><td><code>arr.length</code> — a field, no parentheses. Strings use the method <code>s.length()</code></td></tr>
+          <tr><td>Valid array indices</td><td><code>0</code> through <code>arr.length - 1</code>; anything else throws <code>ArrayIndexOutOfBoundsException</code></td></tr>
+          <tr><td>Array traversal loop</td><td><code>for (int i = 0; i &lt; arr.length; i++)</code> — use <code>&lt;</code>, never <code>&lt;=</code></td></tr>
+          <tr><td>Enhanced for loop</td><td>Visits each element without an index; assigning to the loop variable does not modify the array</td></tr>
+          <tr><td>Max/min initialization</td><td>Start from <code>arr[0]</code>, not <code>0</code> — zero fails when every value is negative</td></tr>
+          <tr><td>Object array creation</td><td><code>new Book[10]</code> makes ten <code>null</code> slots, not ten objects — fill before use</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="unit1">
+    <div class="unit-banner">
+      <div class="unit-number">1</div>
+      <div>
+        <h2>Primitive Types</h2>
+        <p class="muted">The smallest building blocks: <code>int</code>, <code>double</code>, <code>boolean</code>, and the operators that combine them.</p>
+      </div>
+      <div class="weight"><strong>2.5–5%</strong> AP exam weighting</div>
+    </div>
+
+    <div class="grid two">
+      <article class="card">
+        <h3>Programs, errors, and tracing</h3>
+        <ul class="concept-list">
+          <li>An algorithm is a step-by-step process for solving a problem. Sequencing means steps run in order.</li>
+          <li>A syntax error is caught by the compiler before the program can run.</li>
+          <li>A logic error makes the program produce the wrong behavior even though it runs.</li>
+          <li>A run-time error happens while the program executes. An exception, such as dividing an <code>int</code> by zero, interrupts normal flow.</li>
+        </ul>
+        <div class="callout tip" style="margin-top:14px">
+          <strong>Trace like the computer</strong>
+          Execute one line at a time. Do not assume what the program “meant”; use what it literally says.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Variables and data types</h3>
+        <p>A variable is named storage with a type. AP CSA uses three primitive types:</p>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead><tr><th>Type</th><th>Stores</th><th>Examples</th></tr></thead>
+            <tbody>
+              <tr><td><code>int</code></td><td>integer</td><td><code>42</code>, <code>-7</code>, <code>0</code></td></tr>
+              <tr><td><code>double</code></td><td>decimal number</td><td><code>3.5</code>, <code>-0.25</code></td></tr>
+              <tr><td><code>boolean</code></td><td>true/false</td><td><code>true</code>, <code>false</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code"><code>int score = 95;
+double average = 91.5;
+boolean passed = true;
+String name = "Ada";   // reference type, not primitive</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>Expressions and output</h3>
+        <p><code>System.out.print</code> leaves the cursor on the same line; <code>System.out.println</code> moves to the next line.</p>
+        <pre class="code"><code>System.out.print("A");
+System.out.println("B");
+System.out.println("C\nD");</code></pre>
+        <div class="output">AB<br>C<br>D</div>
+        <p style="margin-top:12px">Escape sequences to know: <code>\n</code> newline, <code>\"</code> double quote, and <code>\\</code> backslash. When a String is concatenated with <code>+</code>, values are converted to text left to right: <code>1 + 2 + "ab"</code> is <code>"3ab"</code>, but <code>"ab" + 1 + 2</code> is <code>"ab12"</code>.</p>
+      </article>
+
+      <article class="card">
+        <h3>Arithmetic: the int/double rule</h3>
+        <ul class="concept-list">
+          <li>If both operands are <code>int</code>, the result is an <code>int</code>.</li>
+          <li>If at least one operand is <code>double</code>, the result is a <code>double</code>.</li>
+          <li><code>%</code> gives the remainder after division.</li>
+          <li><code>*</code>, <code>/</code>, and <code>%</code> happen before <code>+</code> and <code>-</code>; equal precedence evaluates left to right.</li>
+        </ul>
+        <pre class="code"><code>int a = 7;
+int b = 2;
+System.out.println(a / b);      // 3
+System.out.println(a / 2.0);    // 3.5
+System.out.println(a % b);      // 1
+System.out.println(2 + 3 * 4);  // 14</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>Assignment and input</h3>
+        <p>Assignment evaluates the right side first, then stores the result in the variable on the left.</p>
+        <pre class="code"><code>int x = 5;
+x = x + 2;   // x becomes 7</code></pre>
+        <p style="margin-top:12px">Many classes use <code>Scanner</code> for keyboard input:</p>
+        <pre class="code"><code>import java.util.Scanner;
+
+Scanner input = new Scanner(System.in);
+int age = input.nextInt();
+double gpa = input.nextDouble();
+String name = input.next();
+String line = input.nextLine();</code></pre>
+        <div class="callout warn" style="margin-top:14px">
+          <strong>Scanner trap</strong>
+          <code>nextInt()</code>, <code>nextDouble()</code>, and <code>next()</code> do not consume the rest of the line. A following <code>nextLine()</code> can immediately return the leftover empty or partial line.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Casting, range, and rounding</h3>
+        <p><code>(int)</code> truncates toward zero. It does not round.</p>
+        <pre class="code"><code>System.out.println((int) 4.99);   // 4
+System.out.println((int) -4.99);  // -4
+
+double x = 4.6;
+int nearestPositive = (int)(x + 0.5);  // 5</code></pre>
+        <ul class="concept-list">
+          <li><code>Integer.MAX_VALUE</code> and <code>Integer.MIN_VALUE</code> are the endpoints of the <code>int</code> range.</li>
+          <li>Going outside that range is integer overflow: the result stays in range but may not be what you expected.</li>
+          <li><code>double</code> values can have round-off error because computers store finite precision.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Compound assignment</h3>
+        <pre class="code"><code>int x = 10;
+x += 3;  // 13
+x -= 2;  // 11
+x *= 4;  // 44
+x /= 5;  // 8, because 44 / 5 is int division
+x %= 3;  // 2
+x++;     // 3
+x--;     // 2</code></pre>
+        <div class="callout tip" style="margin-top:14px">
+          <strong>Exam style</strong>
+          Know postfix <code>x++</code> and <code>x--</code> as standalone statements. Tricky uses inside larger expressions are not the focus.
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Unit 1 mastery checklist</h3>
+      <div class="checklist">
+        <label class="check-item"><input class="topic-check" data-unit="u1" data-progress="u1-errors" type="checkbox"><span>I can distinguish syntax errors, logic errors, run-time errors, and exceptions.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u1" data-progress="u1-types" type="checkbox"><span>I can choose and use <code>int</code>, <code>double</code>, and <code>boolean</code> correctly.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u1" data-progress="u1-expressions" type="checkbox"><span>I can trace arithmetic, remainder, precedence, concatenation, and output exactly.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u1" data-progress="u1-casting" type="checkbox"><span>I can use casting, rounding, overflow, and round-off error correctly.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u1" data-progress="u1-compound" type="checkbox"><span>I can trace compound assignment operators and <code>++</code> / <code>--</code> step by step.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u1" data-progress="u1-input" type="checkbox"><span>I can use Scanner input methods and explain the <code>nextLine</code> leftover-line trap.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="unit2">
+    <div class="unit-banner">
+      <div class="unit-number">2</div>
+      <div>
+        <h2>Using Objects</h2>
+        <p class="muted">References, constructors, instance methods, Strings, and the Math class.</p>
+      </div>
+      <div class="weight"><strong>5–7.5%</strong> AP exam weighting</div>
+    </div>
+
+    <div class="grid two">
+      <article class="card">
+        <h3>Objects, references, and instantiation</h3>
+        <ul class="concept-list">
+          <li>A class is a blueprint; an object is one instance of that blueprint.</li>
+          <li>A reference variable stores the location of an object, or <code>null</code> if it refers to no object.</li>
+          <li>Create an object with <code>new</code> plus a constructor call.</li>
+          <li>Constructors have the same name as the class and no return type.</li>
+          <li>Instance methods are called on objects using dot notation.</li>
+          <li>Calling a method on <code>null</code> causes a <code>NullPointerException</code>.</li>
+        </ul>
+        <pre class="code"><code>String word = new String("hello");
+String empty = null;
+
+int len = word.length();   // instance method call
+// empty.length();          // NullPointerException</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>APIs and method signatures</h3>
+        <ul class="concept-list">
+          <li>A library is a collection of classes. An API specification explains how to use those classes.</li>
+          <li>Attributes are data stored in variables; behaviors are methods.</li>
+          <li>A method signature is the method name plus the ordered list of parameter types. Return type is not part of the signature.</li>
+          <li>Arguments are values passed in; parameters are the variables in the method header. Java uses call by value: parameters are initialized with copies of the arguments.</li>
+          <li>Overloaded methods share a name but have different parameter type lists.</li>
+          <li>A <code>void</code> method returns nothing; a non-void method returns one value of its declared type.</li>
+        </ul>
+        <pre class="code"><code>public static int square(int n) {
+    return n * n;
+}
+
+int nine = square(3);</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>Class methods and Math</h3>
+        <p>Class methods are <code>static</code>, belong to the class, and are usually called with the class name.</p>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead><tr><th>Method</th><th>Returns</th></tr></thead>
+            <tbody>
+              <tr><td><code>Math.abs(int x)</code></td><td>absolute value as an <code>int</code></td></tr>
+              <tr><td><code>Math.abs(double x)</code></td><td>absolute value as a <code>double</code></td></tr>
+              <tr><td><code>Math.pow(base, exponent)</code></td><td><code>base</code> raised to <code>exponent</code>, as a <code>double</code></td></tr>
+              <tr><td><code>Math.sqrt(x)</code></td><td>nonnegative square root, as a <code>double</code></td></tr>
+              <tr><td><code>Math.random()</code></td><td><code>double</code> in <code>[0.0, 1.0)</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code"><code>int die = (int)(Math.random() * 6) + 1; // 1-6
+int rand = (int)(Math.random() * (max - min + 1)) + min;</code></pre>
+        <div class="callout danger" style="margin-top:14px">
+          <strong>Common mistake</strong>
+          <code>(int)Math.random() * 6 + 1</code> is wrong because <code>(int)Math.random()</code> is almost always <code>0</code>. Cast after scaling.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Strings</h3>
+        <p>Strings are immutable. String methods return new strings; they do not modify the original.</p>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead><tr><th>Method</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>s.length()</code></td><td>number of characters</td></tr>
+              <tr><td><code>s.substring(from, to)</code></td><td>from index <code>from</code> through <code>to - 1</code></td></tr>
+              <tr><td><code>s.substring(from)</code></td><td>from index <code>from</code> through the end</td></tr>
+              <tr><td><code>s.indexOf(str)</code></td><td>first index of <code>str</code>, or <code>-1</code></td></tr>
+              <tr><td><code>s.equals(other)</code></td><td>true when contents match</td></tr>
+              <tr><td><code>s.compareTo(other)</code></td><td>negative, zero, or positive based on alphabetical ordering</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code"><code>String s = "computer";
+// indexes: c0 o1 m2 p3 u4 t5 e6 r7
+
+System.out.println(s.length());          // 8
+System.out.println(s.substring(3, 6));   // put
+System.out.println(s.substring(5));      // ter
+System.out.println(s.indexOf("put"));    // 3
+System.out.println(s.indexOf("z"));      // -1
+System.out.println(s.substring(0, 1));   // c</code></pre>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Unit 2 mastery checklist</h3>
+      <div class="checklist">
+        <label class="check-item"><input class="topic-check" data-unit="u2" data-progress="u2-objects" type="checkbox"><span>I can explain classes, objects, references, <code>null</code>, constructors, and instantiation.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u2" data-progress="u2-methods" type="checkbox"><span>I can read method signatures and distinguish void, non-void, static, overloaded, and instance methods.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u2" data-progress="u2-random" type="checkbox"><span>I can write the <code>Math.random()</code> inclusive-range formula from memory.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u2" data-progress="u2-strings" type="checkbox"><span>I can use <code>length</code>, <code>substring</code>, <code>indexOf</code>, <code>equals</code>, and <code>compareTo</code> without index mistakes.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u2" data-progress="u2-immutable" type="checkbox"><span>I can explain why String methods never change the original string.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u2" data-progress="u2-math" type="checkbox"><span>I can use <code>Math.abs</code>, <code>Math.pow</code>, <code>Math.sqrt</code>, and <code>Math.random</code> with correct return types.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="unit3">
+    <div class="unit-banner">
+      <div class="unit-number">3</div>
+      <div>
+        <h2>Boolean Expressions and if Statements</h2>
+        <p class="muted">How programs make decisions.</p>
+      </div>
+      <div class="weight"><strong>15–17.5%</strong> AP exam weighting</div>
+    </div>
+
+    <div class="grid two">
+      <article class="card">
+        <h3>Boolean expressions</h3>
+        <p>Relational expressions evaluate to <code>boolean</code> values.</p>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><code>==</code></td><td>equal to</td><td><code>x == 4</code></td></tr>
+              <tr><td><code>!=</code></td><td>not equal to</td><td><code>x != 4</code></td></tr>
+              <tr><td><code>&lt;</code>, <code>&lt;=</code></td><td>less than, less than or equal</td><td><code>x &lt; 10</code></td></tr>
+              <tr><td><code>&gt;</code>, <code>&gt;=</code></td><td>greater than, greater than or equal</td><td><code>x &gt;= 0</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn" style="margin-top:14px">
+          <strong>Reference trap</strong>
+          With objects, <code>==</code> asks whether two references point to the same object. For String contents, use <code>equals</code>.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>if statements and nested selection</h3>
+        <pre class="code"><code>if (score &gt;= 90) {
+    System.out.println("A");
+} else if (score &gt;= 80) {
+    System.out.println("B");
+} else if (score &gt;= 70) {
+    System.out.println("C");
+} else {
+    System.out.println("Not yet");
+}</code></pre>
+        <ul class="concept-list">
+          <li>A one-way <code>if</code> runs its body only when the condition is true.</li>
+          <li>An <code>if-else</code> chooses exactly one of two paths.</li>
+          <li>An <code>if-else-if</code> chain executes at most one branch: the first true condition.</li>
+          <li>An inner nested <code>if</code> is checked only when the outer condition is true.</li>
+        </ul>
+        <div class="callout danger" style="margin-top:14px">
+          <strong>Braces matter</strong>
+          Without braces, only the next single statement belongs to the <code>if</code>. Use braces even when Java does not require them.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Compound Boolean expressions</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Expression</th><th>True when...</th></tr></thead>
+            <tbody>
+              <tr><td><code>!a</code></td><td><code>a</code> is false</td></tr>
+              <tr><td><code>a &amp;&amp; b</code></td><td>both are true</td></tr>
+              <tr><td><code>a || b</code></td><td>at least one is true</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px">Precedence: <code>!</code> first, then <code>&amp;&amp;</code>, then <code>||</code>. Use parentheses when unsure.</p>
+        <pre class="code"><code>!(a &amp;&amp; b)   is equivalent to   !a || !b
+!(a || b)   is equivalent to   !a &amp;&amp; !b</code></pre>
+        <div class="callout tip" style="margin-top:14px">
+          <strong>Short-circuit evaluation</strong>
+          Java stops early when the answer is already known: if the left side of <code>&amp;&amp;</code> is false, the right side is skipped; if the left side of <code>||</code> is true, the right side is skipped.
+        </div>
+        <pre class="code"><code>if (x != 0 &amp;&amp; 10 / x &gt; 1) {
+    // Safe: 10 / x is not evaluated when x is 0
+}</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>Equivalent expressions</h3>
+        <p>Two Boolean expressions are equivalent when they produce the same value for every possible input. Exam questions often ask which expression is equivalent to a given one.</p>
+        <pre class="code"><code>// These two conditions are equivalent:
+!(x &lt; 5)          is the same as   x &gt;= 5
+!(x == 4)         is the same as   x != 4</code></pre>
+        <ul class="concept-list">
+          <li>Distributing <code>!</code> over relational operators flips the operator: <code>&lt;</code> becomes <code>&gt;=</code>, <code>&lt;=</code> becomes <code>&gt;</code>, <code>==</code> becomes <code>!=</code>.</li>
+          <li>Distributing <code>!</code> over <code>&amp;&amp;</code> or <code>||</code> requires De Morgan's laws: negate each part and flip the operator.</li>
+          <li>When stuck, build a small truth table with true/false inputs and compare columns.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Unit 3 mastery checklist</h3>
+      <div class="checklist">
+        <label class="check-item"><input class="topic-check" data-unit="u3" data-progress="u3-boolean" type="checkbox"><span>I can evaluate relational and Boolean expressions, including object-reference comparisons.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u3" data-progress="u3-if" type="checkbox"><span>I can trace one-way, two-way, multiway, and nested selection exactly.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u3" data-progress="u3-compound" type="checkbox"><span>I can use <code>!</code>, <code>&amp;&amp;</code>, <code>||</code>, precedence, short-circuiting, and De Morgan's laws.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u3" data-progress="u3-equivalent" type="checkbox"><span>I can identify equivalent Boolean expressions, including negated relational operators.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="unit4">
+    <div class="unit-banner">
+      <div class="unit-number">4</div>
+      <div>
+        <h2>Iteration</h2>
+        <p class="muted">Loops, standard algorithms, and nested repetition — usually the hardest tracing questions on the test.</p>
+      </div>
+      <div class="weight"><strong>17.5–22.5%</strong> AP exam weighting</div>
+    </div>
+
+    <div class="grid two">
+      <article class="card">
+        <h3>while and for loops</h3>
+        <div class="grid two">
+          <div>
+            <h4>while template</h4>
+            <pre class="code"><code>int i = 0;
+while (i &lt; 5) {
+    System.out.println(i);
+    i++;
+}</code></pre>
+          </div>
+          <div>
+            <h4>for template</h4>
+            <pre class="code"><code>for (int i = 0; i &lt; 5; i++) {
+    System.out.println(i);
+}</code></pre>
+          </div>
+        </div>
+        <p style="margin-top:12px"><code>for</code> execution order: initialization once → condition → body → update → condition → body → update...</p>
+        <ul class="concept-list">
+          <li>If the condition is false initially, the body executes zero times.</li>
+          <li>An infinite loop happens when the condition never becomes false.</li>
+          <li>An off-by-one error means looping one time too many or too few.</li>
+          <li>Every <code>for</code> loop can be rewritten as a <code>while</code> loop and vice versa; exams test the conversion.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Nested loops and execution counts</h3>
+        <pre class="code"><code>for (int r = 0; r &lt; 3; r++) {
+    for (int c = 0; c &lt; 4; c++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}</code></pre>
+        <div class="output">****<br>****<br>****</div>
+        <p class="muted" style="margin-top:12px">The inner print statement executes <code>3 × 4 = 12</code> times. The inner loop completes all of its iterations before the outer loop continues. For informal runtime analysis, count loop iterations and the statements inside them.</p>
+      </article>
+
+      <article class="card">
+        <h3>Standard algorithm patterns</h3>
+        <details open>
+          <summary>Even divisibility</summary>
+          <pre class="code"><code>if (n % 2 == 0) {
+    // n is even
+}</code></pre>
+        </details>
+        <details>
+          <summary>Extract digits</summary>
+          <pre class="code"><code>int n = 483;
+while (n &gt; 0) {
+    int digit = n % 10;
+    System.out.println(digit);
+    n /= 10;
+}
+// prints 3, then 8, then 4</code></pre>
+        </details>
+        <details>
+          <summary>Frequency count</summary>
+          <pre class="code"><code>int count = 0;
+for (int i = 1; i &lt;= 100; i++) {
+    if (i % 7 == 0) {
+        count++;
+    }
+}</code></pre>
+        </details>
+        <details>
+          <summary>Sum and average</summary>
+          <pre class="code"><code>int sum = 0;
+for (int i = 1; i &lt;= 10; i++) {
+    sum += i;
+}
+double avg = sum / 10.0;</code></pre>
+        </details>
+        <details>
+          <summary>Minimum or maximum</summary>
+          <pre class="code"><code>int min = firstValue;
+// update inside a loop or conditional:
+if (value &lt; min) {
+    min = value;
+}</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>String loop patterns</h3>
+        <pre class="code"><code>// Reverse a string
+String s = "stem";
+String reversed = "";
+for (int i = s.length() - 1; i &gt;= 0; i--) {
+    reversed += s.substring(i, i + 1);
+}
+// reversed is "mets"</code></pre>
+        <pre class="code"><code>// Count characters with a property
+int vowels = 0;
+for (int i = 0; i &lt; s.length(); i++) {
+    String ch = s.substring(i, i + 1);
+    if ("aeiou".indexOf(ch) != -1) {
+        vowels++;
+    }
+}</code></pre>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Unit 4 mastery checklist</h3>
+      <div class="checklist">
+        <label class="check-item"><input class="topic-check" data-unit="u4" data-progress="u4-loops" type="checkbox"><span>I can trace and write <code>while</code> loops and <code>for</code> loops without off-by-one errors.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u4" data-progress="u4-standard" type="checkbox"><span>I can implement divisibility, digit, frequency, min/max, sum, and average algorithms.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u4" data-progress="u4-stringalgos" type="checkbox"><span>I can traverse strings, count substrings or characters, and reverse a string.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u4" data-progress="u4-nested" type="checkbox"><span>I can trace nested loops and calculate statement execution counts.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u4" data-progress="u4-translate" type="checkbox"><span>I can rewrite an equivalent <code>while</code> loop as a <code>for</code> loop and vice versa.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u4" data-progress="u4-infinite" type="checkbox"><span>I can identify zero-execution loops, infinite loops, and boundary conditions before tracing.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="unit5">
+    <div class="unit-banner">
+      <div class="unit-number">5</div>
+      <div>
+        <h2>Writing Classes</h2>
+        <p class="muted">Designing your own reference types with state and behavior.</p>
+      </div>
+      <div class="weight"><strong>5–7.5%</strong> AP exam weighting</div>
+    </div>
+
+    <div class="grid two">
+      <article class="card">
+        <h3>Anatomy of a class</h3>
+        <pre class="code"><code>public class BankAccount {
+    private String owner;
+    private double balance;
+    private static int accountCount = 0;
+
+    public BankAccount(String owner,
+                       double startBalance) {
+        this.owner = owner;
+        balance = startBalance;
+        accountCount++;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount &gt; 0) {
+            balance += amount;
+        }
+    }
+
+    public static int getAccountCount() {
+        return accountCount;
+    }
+}</code></pre>
+        <ul class="concept-list">
+          <li><code>private</code> restricts access to the declaring class; <code>public</code> allows access from outside.</li>
+          <li>Instance variables belong to each object and are usually <code>private</code> for encapsulation.</li>
+          <li>Public methods define how other classes are allowed to interact with the object.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Constructors</h3>
+        <ul class="concept-list">
+          <li>A constructor initializes an object's state: its instance variables and their values.</li>
+          <li>Constructor name = class name. Constructors have no return type, not even <code>void</code>.</li>
+          <li>Constructors can be overloaded with different parameter lists.</li>
+          <li>If no constructor is written, Java supplies a no-parameter default constructor.</li>
+          <li>Default attribute values: numeric zero values, <code>false</code> for <code>boolean</code>, and <code>null</code> for reference types.</li>
+        </ul>
+        <pre class="code"><code>public class Student {
+    private String name;
+    private int grade;
+
+    public Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    public Student(String name) {
+        this.name = name;
+        grade = 9;
+    }
+}</code></pre>
+        <div class="callout warn" style="margin-top:14px">
+          <strong>Exam note</strong>
+          The key skill is initializing every instance variable correctly. Check that every constructor leaves the object in a valid state.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Methods: how to write them</h3>
+        <ul class="concept-list">
+          <li>A <code>void</code> method does not return a value.</li>
+          <li>A non-void method returns one value compatible with its return type.</li>
+          <li><code>return</code> immediately exits the method; code after it in the same path is unreachable.</li>
+          <li>An accessor gets information about object state. Accessors are non-void.</li>
+          <li>A mutator changes object state. Mutators are often void.</li>
+        </ul>
+        <pre class="code"><code>public double getBalance() {     // accessor
+    return balance;
+}
+
+public void deposit(double amount) {  // mutator
+    if (amount &gt; 0) {
+        balance += amount;
+    }
+}
+
+public boolean canAfford(double cost) {
+    return balance &gt;= cost;
+}</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>Passing and returning object references</h3>
+        <p>Java is call by value. The parameter receives a copy of the argument.</p>
+        <pre class="code"><code>public void bonus(int points) {
+    points += 100;   // caller's int does NOT change
+}
+
+public void depositInto(BankAccount acct, double amount) {
+    acct.deposit(amount);
+    // The shared object CAN change
+}
+
+public void replace(BankAccount acct) {
+    acct = new BankAccount("New", 0);
+    // The caller's reference does NOT change
+}</code></pre>
+        <ul class="concept-list">
+          <li>Primitive argument: changing the parameter never changes the caller's variable.</li>
+          <li>Object-reference argument: the parameter copies the reference, so both variables refer to the same object.</li>
+          <li>Reassigning the reference parameter inside the method does not reassign the caller's reference.</li>
+          <li>Returning an object returns a reference, not a copy of the object.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Class variables and methods</h3>
+        <ul class="concept-list">
+          <li>A class variable is declared with <code>static</code>; all objects share one copy.</li>
+          <li>A class method is also <code>static</code> and belongs to the class.</li>
+          <li>Static methods cannot directly access instance variables or call instance methods. They need an object parameter or another object reference.</li>
+          <li>Public static variables are accessed as <code>ClassName.variable</code>.</li>
+          <li>A variable declared <code>final</code> cannot be modified after initialization.</li>
+        </ul>
+        <pre class="code"><code>public class Counter {
+    private static int total = 0;
+    private int myCount = 0;
+
+    public void increment() {
+        total++;
+        myCount++;
+    }
+
+    public static int getTotal() {
+        return total;
+    }
+}</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>Scope, access, and this</h3>
+        <ul class="concept-list">
+          <li>Local variables are declared inside blocks, including constructors and methods. They can be used only inside that block.</li>
+          <li>Parameters count as local variables.</li>
+          <li>If a local variable or parameter has the same name as an instance variable, the local one shadows the instance variable.</li>
+          <li><code>this</code> is a reference to the current object inside an instance method or constructor.</li>
+          <li>Static methods do not have a <code>this</code> reference.</li>
+        </ul>
+        <pre class="code"><code>private String name;
+
+public Student(String name) {
+    this.name = name;  // instance variable = parameter
+}
+
+public void printStudent() {
+    System.out.println(this.name);
+}</code></pre>
+      </article>
+    </div>
+
+    <div class="card" id="class-drill" style="margin-top:16px">
+      <h3>Class-design drill</h3>
+      <p class="muted">Write this from memory, then compare your version to the pattern.</p>
+      <div class="grid two" style="margin-top:14px">
+        <div class="callout tip">
+          <strong>Prompt</strong>
+          Design a <code>Book</code> class. Each book has a title, author, and page count. Include a two-parameter constructor for title and author that starts pages at 0, a three-parameter constructor, accessors, a mutator to add pages, and a static count of books created.
+        </div>
+        <div>
+          <details>
+            <summary>Show one possible solution</summary>
+            <pre class="code"><code>public class Book {
+    private String title;
+    private String author;
+    private int pages;
+    private static int booksCreated = 0;
+
+    public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
+        pages = 0;
+        booksCreated++;
+    }
+
+    public Book(String title, String author, int pages) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        booksCreated++;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public int getPages() {
+        return pages;
+    }
+
+    public void addPages(int amount) {
+        if (amount &gt; 0) {
+            pages += amount;
+        }
+    }
+
+    public static int getBooksCreated() {
+        return booksCreated;
+    }
+}</code></pre>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Unit 5 mastery checklist</h3>
+      <div class="checklist">
+        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-anatomy" type="checkbox"><span>I can identify class headers, instance variables, constructors, methods, and encapsulation choices.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-constructors" type="checkbox"><span>I can write overloaded constructors and initialize every instance variable.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-methods" type="checkbox"><span>I can write accessors, mutators, void methods, non-void methods, and correct return statements.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-references" type="checkbox"><span>I can trace primitive parameters, object-reference parameters, reference reassignment, and returned references.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-static" type="checkbox"><span>I can explain static variables, static methods, and why static methods cannot directly use instance state.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-scope" type="checkbox"><span>I can determine where variables are in scope and when local variables shadow instance variables.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-this" type="checkbox"><span>I can use <code>this</code> to refer to the current object and know when no <code>this</code> reference exists.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u5" data-progress="u5-write" type="checkbox"><span>I can write a complete small class from memory without looking at an example.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="unit6">
+    <div class="unit-banner">
+      <div class="unit-number">6</div>
+      <div>
+        <h2>Arrays</h2>
+        <p class="muted">Storing and processing many values of the same type — the newest material on the final, so the least practiced.</p>
+      </div>
+      <div class="weight"><strong>10–15%</strong> AP exam weighting</div>
+    </div>
+
+    <div class="grid two">
+      <article class="card">
+        <h3>Creating arrays</h3>
+        <pre class="code"><code>int[] nums = new int[5];          // five slots, all 0
+double[] prices = new double[10]; // all 0.0
+boolean[] flags = new boolean[3]; // all false
+String[] names = new String[4];   // all null
+
+int[] primes = {2, 3, 5, 7, 11};  // initializer list</code></pre>
+        <ul class="concept-list">
+          <li>An array stores a fixed number of values of the same type. Once created, its length never changes.</li>
+          <li><code>nums.length</code> is a field — no parentheses. Strings use the method <code>length()</code>; do not mix them up.</li>
+          <li>Valid indices are <code>0</code> through <code>length - 1</code>.</li>
+          <li>Any other index throws <code>ArrayIndexOutOfBoundsException</code> at run time.</li>
+        </ul>
+        <div class="callout warn" style="margin-top:14px">
+          <strong>Slots, not objects</strong>
+          <code>new String[4]</code> creates four <code>null</code> references, not four Strings. Each slot must be filled before use.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Traversing arrays</h3>
+        <pre class="code"><code>// Indexed for loop: full control
+int sum = 0;
+for (int i = 0; i &lt; nums.length; i++) {
+    sum += nums[i];
+    nums[i] = nums[i] * 2;   // CAN modify elements
+}</code></pre>
+        <pre class="code"><code>// Enhanced for loop: visits each element
+int sum = 0;
+for (int value : nums) {
+    sum += value;
+}</code></pre>
+        <ul class="concept-list">
+          <li>Use the indexed loop when you need the index, want to modify elements, or want to traverse only part of the array or in reverse.</li>
+          <li>In an enhanced for loop, the loop variable holds a copy of each element. Assigning to it does <strong>not</strong> change the array.</li>
+          <li>Exception: when elements are objects, the loop variable copies the reference — calling a mutator method still changes the shared object.</li>
+          <li>Loop with <code>i &lt; arr.length</code>, never <code>i &lt;= arr.length</code>.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Standard array algorithms</h3>
+        <details open>
+          <summary>Sum and average</summary>
+          <pre class="code"><code>int sum = 0;
+for (int i = 0; i &lt; arr.length; i++) {
+    sum += arr[i];
+}
+double avg = (double) sum / arr.length;
+// cast first: sum / arr.length would be int division</code></pre>
+        </details>
+        <details>
+          <summary>Maximum or minimum</summary>
+          <pre class="code"><code>int max = arr[0];   // start from the first element
+for (int i = 1; i &lt; arr.length; i++) {
+    if (arr[i] &gt; max) {
+        max = arr[i];
+    }
+}
+// starting max at 0 fails when every value is negative</code></pre>
+        </details>
+        <details>
+          <summary>Count matches</summary>
+          <pre class="code"><code>int evens = 0;
+for (int n : arr) {
+    if (n % 2 == 0) {
+        evens++;
+    }
+}</code></pre>
+        </details>
+        <details>
+          <summary>Linear search</summary>
+          <pre class="code"><code>public static int search(int[] arr, int target) {
+    for (int i = 0; i &lt; arr.length; i++) {
+        if (arr[i] == target) {
+            return i;   // first match; exits immediately
+        }
+    }
+    return -1;          // -1 signals "not found"
+}</code></pre>
+        </details>
+        <details>
+          <summary>Reverse traversal</summary>
+          <pre class="code"><code>for (int i = arr.length - 1; i &gt;= 0; i--) {
+    System.out.println(arr[i]);
+}</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>Arrays of objects</h3>
+        <pre class="code"><code>Book[] shelf = new Book[3];
+// every slot is null right now — no constructors ran
+
+shelf[0] = new Book("Dune", "Herbert", 412);
+shelf[1] = new Book("Gatsby", "Fitzgerald", 180);
+shelf[2] = new Book("Hamlet", "Shakespeare", 342);
+
+int totalPages = 0;
+for (int i = 0; i &lt; shelf.length; i++) {
+    totalPages += shelf[i].getPages();
+}</code></pre>
+        <ul class="concept-list">
+          <li>Creating the array never calls a constructor. Fill each slot with <code>new</code> before calling methods on it.</li>
+          <li>Calling a method on an unfilled slot throws <code>NullPointerException</code> — a classic exam trap combined with loops.</li>
+          <li>Elements are accessed and then dotted: <code>shelf[i].getPages()</code> means “element at index i, then its method.”</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Arrays are references</h3>
+        <pre class="code"><code>int[] a = {1, 2, 3};
+int[] b = a;        // b refers to the SAME array
+
+b[0] = 99;
+System.out.println(a[0]);   // 99 — no copy was made</code></pre>
+        <pre class="code"><code>public static void mystery(int[] arr) {
+    arr[0] = 99;        // caller's array DOES change
+}
+
+public static void reassign(int[] arr) {
+    arr = new int[10];  // caller's reference does NOT change
+}</code></pre>
+        <ul class="concept-list">
+          <li>Passing an array to a method copies the reference, so the method can modify the shared array's contents.</li>
+          <li>Reassigning the parameter inside the method does not reassign the caller's reference.</li>
+          <li><code>==</code> on arrays compares references, not contents.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="card" id="array-drill" style="margin-top:16px">
+      <h3>Array-algorithm drill</h3>
+      <p class="muted">These four patterns cover most array questions. Write them from memory, then compare.</p>
+      <div class="grid two" style="margin-top:14px">
+        <div class="callout tip">
+          <strong>Prompt</strong>
+          Given <code>int[] scores = {82, 65, 91, 74, 58};</code> write code for each task: (1) the sum of all scores, (2) the maximum score, (3) how many scores are passing (70 or above), (4) the index of the first failing score, or <code>-1</code> if none.
+        </div>
+        <div>
+          <details>
+            <summary>Show one possible solution</summary>
+            <pre class="code"><code>// 1. sum
+int sum = 0;
+for (int i = 0; i &lt; scores.length; i++) {
+    sum += scores[i];
+}
+
+// 2. maximum — start from the first element
+int max = scores[0];
+for (int i = 1; i &lt; scores.length; i++) {
+    if (scores[i] &gt; max) {
+        max = scores[i];
+    }
+}
+
+// 3. count passing
+int passing = 0;
+for (int score : scores) {
+    if (score &gt;= 70) {
+        passing++;
+    }
+}
+
+// 4. index of first failing score
+int firstFailing = -1;
+for (int i = 0; i &lt; scores.length; i++) {
+    if (scores[i] &lt; 70 &amp;&amp; firstFailing == -1) {
+        firstFailing = i;
+    }
+}</code></pre>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Unit 6 mastery checklist</h3>
+      <div class="checklist">
+        <label class="check-item"><input class="topic-check" data-unit="u6" data-progress="u6-create" type="checkbox"><span>I can create arrays both ways and state the default values for each element type.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u6" data-progress="u6-length" type="checkbox"><span>I use <code>arr.length</code> without parentheses and never confuse it with String <code>length()</code>.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u6" data-progress="u6-traverse" type="checkbox"><span>I can traverse with indexed and enhanced for loops, and I know when each one is required.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u6" data-progress="u6-algorithms" type="checkbox"><span>I can write sum, max/min, count, and linear-search patterns from memory.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u6" data-progress="u6-objects" type="checkbox"><span>I can fill and use arrays of objects without hitting null slots.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u6" data-progress="u6-references" type="checkbox"><span>I can trace array aliasing and predict what a method can change in the caller's array.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u6" data-progress="u6-bounds" type="checkbox"><span>I can spot <code>ArrayIndexOutOfBoundsException</code> risks, especially <code>&lt;= length</code> loops.</span></label>
+        <label class="check-item"><input class="topic-check" data-unit="u6" data-progress="u6-drill" type="checkbox"><span>I completed the array-algorithm drill without looking at the solution.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <div class="section-head">
+      <div>
+        <h2>Common mistakes that cost points</h2>
+        <p>High-frequency mistakes in tracing questions and class-writing tasks. Scan these before sleeping and again before the test.</p>
+      </div>
+    </div>
+    <div class="grid three">
+      <div class="callout danger"><strong>Integer division</strong><code>1 / 2</code> is <code>0</code>, not <code>0.5</code>. Convert at least one operand to <code>double</code> if decimal division is needed.</div>
+      <div class="callout danger"><strong>Substring endpoints</strong><code>substring(from, to)</code> includes <code>from</code> but excludes <code>to</code>. Its length is <code>to - from</code>.</div>
+      <div class="callout danger"><strong>String equality</strong><code>==</code> compares references. Use <code>equals</code> to compare contents.</div>
+      <div class="callout danger"><strong>Missing braces</strong>Indentation does not control execution. Braces do.</div>
+      <div class="callout danger"><strong>Off by one</strong>Check whether the loop uses <code>&lt;</code> or <code>&lt;=</code>, starts at 0 or 1, and updates before or after the body.</div>
+      <div class="callout danger"><strong>De Morgan distribution</strong>When negating a compound expression, negate each part and flip <code>&amp;&amp;</code> to <code>||</code> or vice versa.</div>
+      <div class="callout danger"><strong>Constructor syntax</strong>Constructors have no return type. Writing <code>void Student(...)</code> creates a method, not a constructor.</div>
+      <div class="callout danger"><strong>Primitive vs reference parameters</strong>Changing an <code>int</code> parameter does nothing to the caller. Mutating a shared object may be visible to the caller.</div>
+      <div class="callout danger"><strong>Static context</strong>A static method has no current object, so it cannot directly use instance variables, instance methods, or <code>this</code>.</div>
+      <div class="callout danger"><strong>length vs. length()</strong>Arrays use the field <code>arr.length</code> with no parentheses. Strings use the method <code>s.length()</code>. Mixing them up is a compile error.</div>
+      <div class="callout danger"><strong>Array bounds</strong>Writing <code>i &lt;= arr.length</code> runs one step too far and throws <code>ArrayIndexOutOfBoundsException</code>. The last valid index is <code>arr.length - 1</code>.</div>
+      <div class="callout danger"><strong>Null slots</strong>An object array starts full of <code>null</code>. Calling a method on an unfilled slot inside a loop throws <code>NullPointerException</code>.</div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="section-head">
+      <div>
+        <h2>Coverage and progress</h2>
+        <p>Use the checkboxes only after you can actively write or trace the skill. Arrays and iteration should receive the most time.</p>
+      </div>
+      <button class="btn outline" type="button" id="resetProgress">Reset progress</button>
+    </div>
+
+    <div class="grid three">
+      <article class="card unit-card">
+        <span class="pill">Unit 1 · 2.5–5%</span>
+        <h3 style="margin-top:12px">Primitive Types</h3>
+        <p class="muted">Variables, integer division, remainder, casting, rounding, concatenation, and compound assignment.</p>
+        <div class="progress-line">
+          <div class="progress-shell"><div class="progress-bar" data-progress-bar="u1"></div></div>
+          <span class="progress-label" data-progress-label="u1">0%</span>
+        </div>
+      </article>
+      <article class="card unit-card">
+        <span class="pill green">Unit 2 · 5–7.5%</span>
+        <h3 style="margin-top:12px">Using Objects</h3>
+        <p class="muted">Object references, null, constructors, instance methods, Math methods, and Strings.</p>
+        <div class="progress-line">
+          <div class="progress-shell"><div class="progress-bar" data-progress-bar="u2"></div></div>
+          <span class="progress-label" data-progress-label="u2">0%</span>
+        </div>
+      </article>
+      <article class="card unit-card">
+        <span class="pill orange">Unit 3 · 15–17.5%</span>
+        <h3 style="margin-top:12px">Booleans and if</h3>
+        <p class="muted">Relational operators, compound conditions, De Morgan's laws, short-circuiting, and nested selection.</p>
+        <div class="progress-line">
+          <div class="progress-shell"><div class="progress-bar" data-progress-bar="u3"></div></div>
+          <span class="progress-label" data-progress-label="u3">0%</span>
+        </div>
+      </article>
+      <article class="card unit-card">
+        <span class="pill">Unit 4 · 17.5–22.5%</span>
+        <h3 style="margin-top:12px">Iteration</h3>
+        <p class="muted">while and for loops, string algorithms, standard patterns, nested loops, and execution counts.</p>
+        <div class="progress-line">
+          <div class="progress-shell"><div class="progress-bar" data-progress-bar="u4"></div></div>
+          <span class="progress-label" data-progress-label="u4">0%</span>
+        </div>
+      </article>
+      <article class="card unit-card">
+        <span class="pill green">Unit 5 · 5–7.5%</span>
+        <h3 style="margin-top:12px">Writing Classes</h3>
+        <p class="muted">Encapsulation, constructors, methods, object references, static members, scope, and <code>this</code>.</p>
+        <div class="progress-line">
+          <div class="progress-shell"><div class="progress-bar" data-progress-bar="u5"></div></div>
+          <span class="progress-label" data-progress-label="u5">0%</span>
+        </div>
+      </article>
+      <article class="card unit-card">
+        <span class="pill orange">Unit 6 · 10–15%</span>
+        <h3 style="margin-top:12px">Arrays</h3>
+        <p class="muted">Creation, traversal, enhanced for loops, standard algorithms, object arrays, and reference semantics.</p>
+        <div class="progress-line">
+          <div class="progress-shell"><div class="progress-bar" data-progress-bar="u6"></div></div>
+          <span class="progress-label" data-progress-label="u6">0%</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Overall progress</h3>
+      <p class="muted small">Check off topics as you master them. Progress is saved in this browser.</p>
+      <div class="progress-line">
+        <div class="progress-shell"><div class="progress-bar" data-progress-bar="all"></div></div>
+        <span class="progress-label" data-progress-label="all">0%</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="flashcards">
+    <div class="section-head">
+      <div>
+        <h2>Flashcards</h2>
+        <p>Say each answer out loud before flipping. Shuffle only after one ordered pass.</p>
+      </div>
+    </div>
+    <div class="flashcard-shell">
+      <div>
+        <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Flashcard. Activate to flip.">
+          <span class="pill tag" id="cardTag">Unit 1</span>
+          <div>
+            <div class="flashcard-text" id="cardFront"></div>
+            <div class="flashcard-answer" id="cardBack"></div>
+          </div>
+          <div class="flashcard-hint" id="cardHint">Click to reveal answer</div>
+        </div>
+        <div class="flash-controls">
+          <button class="btn outline" type="button" id="prevCard">Previous</button>
+          <button class="btn solid" type="button" id="flipCard">Flip</button>
+          <button class="btn outline" type="button" id="nextCard">Next</button>
+          <button class="btn outline" type="button" id="shuffleCards">Shuffle</button>
+        </div>
+      </div>
+      <aside class="side-panel">
+        <div class="card">
+          <h3>Deck</h3>
+          <p class="muted small" id="cardPosition">Card 1 of 1</p>
+          <label class="small muted" for="deckFilter" style="display:block;margin-top:12px">Filter by unit</label>
+          <select id="deckFilter" style="margin-top:6px">
+            <option value="all">All units</option>
+            <option value="U1">Unit 1: Primitive types</option>
+            <option value="U2">Unit 2: Using objects</option>
+            <option value="U3">Unit 3: Booleans and if</option>
+            <option value="U4">Unit 4: Iteration</option>
+            <option value="U5">Unit 5: Writing classes</option>
+            <option value="U6">Unit 6: Arrays</option>
+          </select>
+        </div>
+        <div class="callout tip">
+          <strong>How to use flashcards well</strong>
+          Say the answer out loud before flipping. If you hesitate, mark the topic unchecked in the unit checklist and review that section.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head">
+      <div>
+        <h2>Practice quiz</h2>
+        <p>53 questions across all six units, weighted toward arrays and iteration. Choices reshuffle on every reset — retake until the reasoning is automatic, and review every explanation, including the ones you answer correctly.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="quizFilter" style="width:auto" aria-label="Filter quiz questions by unit">
+          <option value="all">All units</option>
+          <option value="U1">Unit 1: Primitive types</option>
+          <option value="U2">Unit 2: Using objects</option>
+          <option value="U3">Unit 3: Booleans and if</option>
+          <option value="U4">Unit 4: Iteration</option>
+          <option value="U5">Unit 5: Writing classes</option>
+          <option value="U6">Unit 6: Arrays</option>
+        </select>
+        <button class="btn outline" type="button" id="resetQuiz">Reset quiz</button>
+      </div>
+    </div>
+    <div class="quiz-layout">
+      <div id="quizQuestions"></div>
+      <aside class="card score-card">
+        <h3>Score</h3>
+        <div class="score-number"><span id="scoreCorrect">0</span>/<span id="scoreTotal">16</span></div>
+        <p class="muted small"><span id="scoreAnswered">0</span> answered</p>
+        <div class="progress-line">
+          <div class="progress-shell"><div class="progress-bar" id="quizProgress"></div></div>
+          <span class="progress-label" id="quizPercent">0%</span>
+        </div>
+        <div class="callout tip" style="margin-top:14px">
+          <strong>Target</strong>
+          If you miss a question, read the explanation, then redo the related flashcards. Reset to reshuffle — the correct answer moves position every time.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="final-prep">
+    <div class="section-head">
+      <div>
+        <h2>Final check: tonight and test morning</h2>
+        <p>Short, specific review beats another passive pass through the notes. Use this after the priority plan or in the last 30–40 minutes before the test.</p>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>30-minute final routine</h3>
+        <div class="timeline" style="margin-top:16px">
+          <div class="timeline-item"><div><h4>5 minutes: recall rules</h4><p class="muted">Write the random-range formula, substring endpoint rule, reference-vs-content comparison, and both De Morgan's laws.</p></div></div>
+          <div class="timeline-item"><div><h4>10 minutes: loop and array tracing</h4><p class="muted">Trace one <code>while</code> loop, one <code>for</code> loop, one nested loop, and one array traversal. Write the loop-control variable values beside the code.</p></div></div>
+          <div class="timeline-item"><div><h4>10 minutes: class skeleton</h4><p class="muted">Write a class shell from memory: private instance variables, constructor, accessor, mutator, static variable, and static method.</p></div></div>
+          <div class="timeline-item"><div><h4>5 minutes: mistakes</h4><p class="muted">Scan the common-mistakes section and any quiz questions missed earlier. Say the correction out loud.</p></div></div>
+        </div>
+      </div>
+      <aside class="grid" style="gap:16px">
+        <div class="card">
+          <h3>20-minute writing drill</h3>
+          <ol style="margin:12px 0 0;padding-left:20px">
+            <li>Pick a real object: playlist, bank account, pet, game player, or library book.</li>
+            <li>List 2–4 attributes it “has.” Those become private instance variables.</li>
+            <li>List 3–5 behaviors it can perform or provide. Those become methods.</li>
+            <li>Write two constructors and initialize every attribute.</li>
+            <li>Add one static variable shared by all objects.</li>
+            <li>Write a driver class or main method that creates and uses two objects.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>High-priority recall list</h3>
+          <ul class="concept-list">
+            <li><code>(int)(Math.random() * (max - min + 1)) + min</code></li>
+            <li><code>substring(from, to)</code> excludes <code>to</code></li>
+            <li><code>equals</code> for object contents, <code>==</code> for references</li>
+            <li><code>!(a &amp;&amp; b) = !a || !b</code>; <code>!(a || b) = !a &amp;&amp; !b</code></li>
+            <li><code>for</code> loop order: init → check → body → update</li>
+            <li>Constructor: class name, no return type, initializes state</li>
+            <li>Instance variables private; methods often public</li>
+            <li>Static methods have no <code>this</code></li>
+            <li><code>arr.length</code> has no parentheses; indices run <code>0</code> to <code>length - 1</code></li>
+            <li>Max/min start at <code>arr[0]</code>, never <code>0</code></li>
+            <li>Arrays passed to methods can be mutated; object array slots start <code>null</code></li>
+          </ul>
+        </div>
+        <div class="callout warn">
+          <strong>Scope note</strong>
+          This site covers Units 1–6 of the ten-unit AP CSA course organization — everything through arrays. ArrayLists, 2D arrays, inheritance, and recursion are typically second-semester topics and are not included here.
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>AP CSA Semester 1 Final Review</strong></p>
+    <p class="small" style="margin-top:6px">Single-file, offline-friendly review resource covering Units 1–6 (primitive types through arrays) of the ten-unit AP CSA course organization.</p>
+  </div>
+</footer>
+
+<a class="btn solid back-top" href="#top" id="backTop" aria-label="Back to top">↑</a>
+
+<script>
+const store = {
+  get(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  },
+  remove(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
+};
+
+const themeToggle = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  store.set('csa-theme', theme);
+}
+applyTheme(store.get('csa-theme') || 'light');
+themeToggle.addEventListener('click', () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+const checks = Array.from(document.querySelectorAll('.topic-check'));
+checks.forEach(box => {
+  const key = 'csa-progress-' + box.dataset.progress;
+  box.checked = store.get(key) === '1';
+  box.addEventListener('change', () => {
+    store.set(key, box.checked ? '1' : '0');
+    updateProgress();
+  });
+});
+
+function updateProgress() {
+  const units = ['u1', 'u2', 'u3', 'u4', 'u5', 'u6'];
+  let total = 0;
+  let done = 0;
+  units.forEach(unit => {
+    const boxes = checks.filter(box => box.dataset.unit === unit);
+    const complete = boxes.filter(box => box.checked).length;
+    const pct = boxes.length ? Math.round((complete / boxes.length) * 100) : 0;
+    document.querySelector('[data-progress-bar="' + unit + '"]').style.width = pct + '%';
+    document.querySelector('[data-progress-label="' + unit + '"]').textContent = pct + '%';
+    total += boxes.length;
+    done += complete;
+  });
+  const allPct = total ? Math.round((done / total) * 100) : 0;
+  document.querySelector('[data-progress-bar="all"]').style.width = allPct + '%';
+  document.querySelector('[data-progress-label="all"]').textContent = allPct + '%';
+}
+updateProgress();
+
+document.getElementById('resetProgress').addEventListener('click', () => {
+  checks.forEach(box => {
+    box.checked = false;
+    store.remove('csa-progress-' + box.dataset.progress);
+  });
+  updateProgress();
+});
+
+const flashcards = [
+  { unit: 'U1', front: 'Which three primitive types are used in AP CSA?', back: '<code>int</code>, <code>double</code>, and <code>boolean</code>.' },
+  { unit: 'U1', front: 'What is the result of <code>9 / 4</code>? Of <code>9 / 4.0</code>?', back: '<code>2</code> and <code>2.25</code>. Two ints use integer division; one double makes the result a double.' },
+  { unit: 'U1', front: 'What does <code>%</code> do?', back: 'It computes the remainder after division. Example: <code>14 % 5</code> is <code>4</code>.' },
+  { unit: 'U1', front: 'Does <code>(int) 7.99</code> round?', back: 'No. Casting to <code>int</code> truncates, so the value is <code>7</code>.' },
+  { unit: 'U1', front: 'What is x after <code>int x = 17; x %= 5;</code>?', back: '<code>2</code>, because the remainder of 17 / 5 is 2.' },
+  { unit: 'U1', front: 'What is integer overflow?', back: 'A result outside the int range stays in range but may be unexpected. Endpoints: <code>Integer.MIN_VALUE</code> and <code>Integer.MAX_VALUE</code>.' },
+  { unit: 'U2', front: 'Formula for a random int from <code>min</code> to <code>max</code>, inclusive?', back: '<code>(int)(Math.random() * (max - min + 1)) + min</code>' },
+  { unit: 'U2', front: 'Class vs. object?', back: 'A class is the blueprint. An object is a specific instance of that class.' },
+  { unit: 'U2', front: 'What does a reference variable store?', back: 'A reference to an object, or <code>null</code> if it refers to no object.' },
+  { unit: 'U2', front: 'What happens if you call a method on <code>null</code>?', back: 'A <code>NullPointerException</code> occurs at run time.' },
+  { unit: 'U2', front: 'Are Strings mutable?', back: 'No. Strings are immutable; methods return new String objects instead of changing the original.' },
+  { unit: 'U2', front: 'In <code>s.substring(2, 6)</code>, which characters are included?', back: 'Indexes <code>2</code> through <code>5</code>. The end index <code>6</code> is excluded.' },
+  { unit: 'U2', front: 'What belongs in a method signature?', back: 'The method name and ordered list of parameter types. Return type is not part of the signature.' },
+  { unit: 'U2', front: 'Void vs. non-void method?', back: 'A void method returns no value. A non-void method returns one value of its declared return type.' },
+  { unit: 'U3', front: 'What is the precedence of <code>!</code>, <code>&amp;&amp;</code>, and <code>||</code>?', back: '<code>!</code> first, then <code>&amp;&amp;</code>, then <code>||</code>.' },
+  { unit: 'U3', front: 'What is short-circuit evaluation?', back: 'Java skips the right side when the left side already determines the result for <code>&amp;&amp;</code> or <code>||</code>.' },
+  { unit: 'U3', front: 'State both De Morgan\'s laws.', back: '<code>!(a &amp;&amp; b) ≡ !a || !b</code><br><code>!(a || b) ≡ !a &amp;&amp; !b</code>' },
+  { unit: 'U3', front: 'For object references, what does <code>==</code> compare?', back: 'It compares whether the two references point to the same object, not whether object contents match.' },
+  { unit: 'U3', front: 'In an if-else-if chain, how many branches can execute?', back: 'At most one: the branch of the first true condition. If none are true and there is no final else, zero branches run.' },
+  { unit: 'U4', front: 'What is the execution order of a <code>for</code> loop?', back: 'Initialization once, then repeatedly: check condition, run body, update, check condition again.' },
+  { unit: 'U4', front: 'When does a loop body execute zero times?', back: 'When the loop condition is false before the first iteration.' },
+  { unit: 'U4', front: 'What is an off-by-one error?', back: 'Looping one time too many or one time too few, usually because of endpoints or update order.' },
+  { unit: 'U4', front: 'In nested loops, when does the outer loop continue?', back: 'Only after the inner loop completes all of its iterations for the current outer iteration.' },
+  { unit: 'U4', front: 'How do you reverse a String?', back: 'Create a new empty String and append one-character substrings from the end back toward index 0.' },
+  { unit: 'U4', front: 'How do you extract the digits of an int?', back: '<code>n % 10</code> gives the last digit; <code>n /= 10</code> removes it. Repeat while n &gt; 0 — digits come out in reverse order.' },
+  { unit: 'U5', front: 'What is encapsulation?', back: 'Hiding implementation details inside a class, usually by making instance variables private and exposing behavior through methods.' },
+  { unit: 'U5', front: 'What are the constructor naming rules?', back: 'Same name as the class and no return type, not even <code>void</code>.' },
+  { unit: 'U5', front: 'What happens if you write no constructor?', back: 'Java provides a no-parameter default constructor, and attributes receive default values.' },
+  { unit: 'U5', front: 'Default values for attributes?', back: '<code>int</code> → <code>0</code>, <code>double</code> → <code>0.0</code>, <code>boolean</code> → <code>false</code>, reference types → <code>null</code>.' },
+  { unit: 'U5', front: 'Accessor vs. mutator?', back: 'An accessor returns information about state. A mutator changes state.' },
+  { unit: 'U5', front: 'What happens when a primitive is passed to a method?', back: 'The parameter gets a copy of the value. Changes to the parameter do not affect the caller\'s variable.' },
+  { unit: 'U5', front: 'What happens when an object reference is passed to a method?', back: 'The parameter gets a copy of the reference to the same object. Mutating the object can be visible to the caller; reassigning the parameter is not.' },
+  { unit: 'U5', front: 'What can a static method access directly?', back: 'Static variables and other static methods. It cannot directly access instance variables, instance methods, or <code>this</code>.' },
+  { unit: 'U5', front: 'What does <code>this</code> mean?', back: 'Inside a constructor or instance method, <code>this</code> references the current object.' },
+  { unit: 'U5', front: 'What happens when a parameter has the same name as an instance variable?', back: 'The parameter shadows the instance variable. Use <code>this.name</code> to refer to the instance variable.' },
+  { unit: 'U6', front: 'What does <code>new int[5]</code> create?', back: 'An array of five int slots, all initialized to <code>0</code>. doubles default to <code>0.0</code>, booleans to <code>false</code>, object references to <code>null</code>.' },
+  { unit: 'U6', front: 'Array length: parentheses or not?', back: 'No parentheses — <code>arr.length</code> is a field. Strings use the method <code>s.length()</code>.' },
+  { unit: 'U6', front: 'Which array indices are valid?', back: '<code>0</code> through <code>arr.length - 1</code>. Anything else throws <code>ArrayIndexOutOfBoundsException</code>.' },
+  { unit: 'U6', front: 'What can\'t an enhanced for loop do?', back: 'It has no index, and assigning to the loop variable does not modify the array. Use an indexed loop to modify elements or traverse partially.' },
+  { unit: 'U6', front: 'How do you find the maximum value in an array?', back: 'Set max to <code>arr[0]</code>, loop from index 1, and replace max whenever a larger element appears. Initializing to 0 fails for all-negative data.' },
+  { unit: 'U6', front: 'What does <code>int[] b = a;</code> do?', back: 'It copies the reference, not the array. Both variables refer to the same array, so changes through one are visible through the other.' },
+  { unit: 'U6', front: 'What can a method change when passed an array?', back: 'It can modify the array\'s contents through the copied reference. Reassigning the parameter to a new array is invisible to the caller.' },
+  { unit: 'U6', front: 'What is in each slot of <code>new Book[10]</code>?', back: 'Ten <code>null</code> references. No Book constructor runs; fill each slot before calling methods on it.' },
+  { unit: 'U6', front: 'How do you average an int array without integer division?', back: 'Cast before dividing: <code>(double) sum / arr.length</code>.' }
+];
+
+let deck = flashcards.slice();
+let cardIndex = 0;
+let flipped = false;
+const flashcardEl = document.getElementById('flashcard');
+const cardTag = document.getElementById('cardTag');
+const cardFront = document.getElementById('cardFront');
+const cardBack = document.getElementById('cardBack');
+const cardHint = document.getElementById('cardHint');
+const cardPosition = document.getElementById('cardPosition');
+const deckFilter = document.getElementById('deckFilter');
+
+function renderCard() {
+  if (!deck.length) {
+    cardTag.textContent = 'No cards';
+    cardFront.innerHTML = 'No flashcards in this filter.';
+    cardBack.innerHTML = '';
+    cardPosition.textContent = 'Card 0 of 0';
+    return;
+  }
+  const card = deck[cardIndex];
+  cardTag.textContent = 'Unit ' + card.unit.substring(1);
+  cardFront.innerHTML = flipped ? card.back : card.front;
+  cardBack.innerHTML = flipped ? '<span class="small">Answer shown. Click to return to the question.</span>' : '';
+  cardHint.textContent = flipped ? 'Click to hide answer' : 'Click to reveal answer';
+  cardPosition.textContent = 'Card ' + (cardIndex + 1) + ' of ' + deck.length;
+}
+
+function flipCard() {
+  flipped = !flipped;
+  renderCard();
+}
+
+function moveCard(delta) {
+  if (!deck.length) return;
+  cardIndex = (cardIndex + delta + deck.length) % deck.length;
+  flipped = false;
+  renderCard();
+}
+
+function rebuildDeck() {
+  const filter = deckFilter.value;
+  deck = filter === 'all' ? flashcards.slice() : flashcards.filter(card => card.unit === filter);
+  cardIndex = 0;
+  flipped = false;
+  renderCard();
+}
+
+flashcardEl.addEventListener('click', flipCard);
+flashcardEl.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    flipCard();
+  }
+});
+document.getElementById('flipCard').addEventListener('click', flipCard);
+document.getElementById('nextCard').addEventListener('click', () => moveCard(1));
+document.getElementById('prevCard').addEventListener('click', () => moveCard(-1));
+document.getElementById('shuffleCards').addEventListener('click', () => {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = deck[i];
+    deck[i] = deck[j];
+    deck[j] = temp;
+  }
+  cardIndex = 0;
+  flipped = false;
+  renderCard();
+});
+deckFilter.addEventListener('change', rebuildDeck);
+renderCard();
+
+const quizData = [
+  {
+    unit: 'U1',
+    question: 'What is the output of this code?',
+    code: 'int a = 7;\nint b = 2;\nSystem.out.println(a / b);',
+    choices: ['3.5', '3', '4', '3.0'],
+    answer: 1,
+    why: 'Both operands are int values, so / performs integer division and keeps only the integer portion.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the final value of <code>result</code>?',
+    code: 'int result = 11;\nresult %= 4;\nresult++;\nresult *= 3;',
+    choices: ['9', '10', '15', '12'],
+    answer: 3,
+    why: '11 % 4 is 3. Then result becomes 4, and multiplying by 3 makes 12.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the output?',
+    code: 'double d = 5 / 2;\nSystem.out.println(d);',
+    choices: ['2.5', '2', '2.0', 'The code does not compile'],
+    answer: 2,
+    why: '5 / 2 is evaluated first using integer division, producing the int 2. Assigning it to a double widens it to 2.0 — the decimal part is already gone.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the output?',
+    code: 'System.out.println(1 + 2 + "ab" + 1 + 2);',
+    choices: ['<code>3ab12</code>', '<code>3ab3</code>', '<code>12ab12</code>', '<code>3ab33</code>'],
+    answer: 0,
+    why: 'Evaluation goes left to right: 1 + 2 is int addition (3), then each + with a String becomes concatenation, producing 3ab12.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the value of <code>17 % 5</code>?',
+    code: '',
+    choices: ['3', '2', '3.4', '0'],
+    answer: 1,
+    why: '17 = 5 × 3 + 2. The % operator gives the remainder, which is 2.'
+  },
+  {
+    unit: 'U1',
+    question: 'What is the value of <code>(int) -7.99</code>?',
+    code: '',
+    choices: ['-8', '-7', '7', '8'],
+    answer: 1,
+    why: 'Casting to int truncates toward zero. It never rounds, so -7.99 becomes -7.'
+  },
+  {
+    unit: 'U2',
+    question: 'Which expression produces a random integer from 3 through 8 inclusive?',
+    code: '',
+    choices: [
+      '<code>(int)Math.random() * 6 + 3</code>',
+      '<code>(int)(Math.random() * 5) + 3</code>',
+      '<code>(int)(Math.random() * 6) + 3</code>',
+      '<code>(int)(Math.random() * 8) + 3</code>'
+    ],
+    answer: 2,
+    why: 'The count of integers from 3 through 8 is 8 - 3 + 1 = 6. Cast after scaling by 6, then shift by 3.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is returned by <code>"computer".substring(3, 6)</code>?',
+    code: '',
+    choices: ['<code>"pute"</code>', '<code>"put"</code>', '<code>"omp"</code>', '<code>"uter"</code>'],
+    answer: 1,
+    why: 'Indexes 3, 4, and 5 are p, u, and t. The ending index 6 is excluded.'
+  },
+  {
+    unit: 'U2',
+    question: 'Which method should normally be used to compare whether two String objects contain the same characters?',
+    code: '',
+    choices: ['<code>compareTo</code>', '<code>indexOf</code>', '<code>==</code>', '<code>equals</code>'],
+    answer: 3,
+    why: 'equals compares contents. == compares object references.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is the output?',
+    code: 'String s = "hello";\ns.substring(0, 3);\nSystem.out.println(s);',
+    choices: ['<code>hel</code>', '<code>hello</code>', '<code>lo</code>', 'The code does not compile'],
+    answer: 1,
+    why: 'Strings are immutable. substring returns a new String, but the result is never stored or printed — s is unchanged.'
+  },
+  {
+    unit: 'U2',
+    question: 'What is returned by <code>"banana".indexOf("an")</code>?',
+    code: '',
+    choices: ['<code>2</code>', '<code>-1</code>', '<code>1</code>', '<code>0</code>'],
+    answer: 2,
+    why: 'The first occurrence of "an" begins at index 1: b0 a1 n2 a3 n4 a5.'
+  },
+  {
+    unit: 'U2',
+    question: 'What happens when this code runs?',
+    code: 'String s = null;\nSystem.out.println(s.length());',
+    choices: ['It prints 0', 'The code does not compile', 'It prints null', 'A NullPointerException occurs at run time'],
+    answer: 3,
+    why: 's refers to no object, so there is nothing on which to call length(). The compiler cannot catch this; it fails at run time.'
+  },
+  {
+    unit: 'U2',
+    question: 'What kind of value does <code>"apple".compareTo("banana")</code> return?',
+    code: '',
+    choices: ['A negative value', 'A positive value', 'Zero', '<code>true</code>'],
+    answer: 0,
+    why: '"apple" comes alphabetically before "banana", so compareTo returns a negative integer.'
+  },
+  {
+    unit: 'U2',
+    question: 'Which value is NOT a possible result of <code>(int)(Math.random() * 4) + 2</code>?',
+    code: '',
+    choices: ['2', '3', '5', '6'],
+    answer: 3,
+    why: 'Math.random() scaled by 4 truncates to 0–3; adding 2 gives 2 through 5 inclusive. 6 is impossible.'
+  },
+  {
+    unit: 'U3',
+    question: 'Which expression is equivalent to <code>!(a || b)</code>?',
+    code: '',
+    choices: ['<code>!a || !b</code>', '<code>!a &amp;&amp; !b</code>', '<code>a &amp;&amp; b</code>', '<code>!(a &amp;&amp; b)</code>'],
+    answer: 1,
+    why: 'By De Morgan\'s law, negating an OR expression negates each part and changes || to &&.'
+  },
+  {
+    unit: 'U3',
+    question: 'What happens when <code>x</code> is 0 in this code?',
+    code: 'if (x != 0 &amp;&amp; 10 / x &gt; 1) {\n    System.out.println("yes");\n}',
+    choices: [
+      'An ArithmeticException occurs',
+      'The output is yes',
+      'The condition is false and no exception occurs',
+      'The compiler reports unreachable code'
+    ],
+    answer: 2,
+    why: 'For &&, a false left side short-circuits the expression, so 10 / x is never evaluated.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the output?',
+    code: 'int score = 85;\nif (score &gt;= 90) {\n    System.out.println("A");\n} else if (score &gt;= 80) {\n    System.out.println("B");\n} else {\n    System.out.println("C");\n}',
+    choices: ['A', 'B', 'C', 'AB'],
+    answer: 1,
+    why: '85 &gt;= 90 is false, so the chain moves on; 85 &gt;= 80 is true, prints B, and the chain exits.'
+  },
+  {
+    unit: 'U3',
+    question: 'Which expression is equivalent to <code>!(x &lt; 5)</code>?',
+    code: '',
+    choices: ['<code>x &gt; 5</code>', '<code>x &lt;= 5</code>', '<code>x &gt;= 5</code>', '<code>x == 5</code>'],
+    answer: 2,
+    why: 'Negating &lt; flips it to &gt;=. The values that make x &lt; 5 false are exactly the values where x is 5 or more.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the value of <code>!(true &amp;&amp; false) || false</code>?',
+    code: '',
+    choices: ['<code>true</code>', '<code>false</code>', 'The expression does not compile', 'It depends on short-circuit evaluation'],
+    answer: 0,
+    why: 'true && false is false; !false is true; true || false is true.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the output?',
+    code: 'int x = 5;\nif (x &gt; 3)\n    System.out.print("A");\n    System.out.print("B");',
+    choices: ['A', 'B', 'AB', 'Nothing is printed'],
+    answer: 2,
+    why: 'Without braces, only the first print belongs to the if. Indentation is meaningless — the second print runs unconditionally.'
+  },
+  {
+    unit: 'U3',
+    question: 'What is the output?',
+    code: 'int x = 4;\nif (x &gt; 2)\n    if (x &gt; 10)\n        System.out.println("big");\n    else\n        System.out.println("small");',
+    choices: ['big', 'small', 'Nothing is printed', 'The code does not compile'],
+    answer: 1,
+    why: 'An else binds to the nearest unmatched if — here if (x &gt; 10). Since 4 &gt; 10 is false, the inner else prints small.'
+  },
+  {
+    unit: 'U3',
+    question: 'Which expression is equivalent to <code>!(x &gt; 3 || x &lt; -3)</code>?',
+    code: '',
+    choices: [
+      '<code>x &lt;= 3 &amp;&amp; x &gt;= -3</code>',
+      '<code>x &lt; 3 &amp;&amp; x &gt; -3</code>',
+      '<code>x &lt;= 3 || x &gt;= -3</code>',
+      '<code>x &gt; 3 &amp;&amp; x &lt; -3</code>'
+    ],
+    answer: 0,
+    why: 'De Morgan: negate each part and flip || to &&. !(x &gt; 3) is x &lt;= 3, and !(x &lt; -3) is x &gt;= -3.'
+  },
+  {
+    unit: 'U4',
+    question: 'How many times does the body execute?',
+    code: 'int i = 10;\nwhile (i &lt; 5) {\n    System.out.println(i);\n    i++;\n}',
+    choices: ['5', '0', '10', 'Infinite'],
+    answer: 1,
+    why: 'The condition 10 &lt; 5 is false initially, so the loop body never executes.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is the final value of <code>sum</code>?',
+    code: 'int sum = 0;\nfor (int i = 1; i &lt;= 4; i++) {\n    sum += i;\n}',
+    choices: ['4', '6', '10', '15'],
+    answer: 2,
+    why: 'The loop adds 1 + 2 + 3 + 4, which is 10.'
+  },
+  {
+    unit: 'U4',
+    question: 'How many times does the inner print statement run?',
+    code: 'for (int r = 0; r &lt; 3; r++) {\n    for (int c = 0; c &lt; 4; c++) {\n        System.out.print("*");\n    }\n}',
+    choices: ['7', '16', '12', '64'],
+    answer: 2,
+    why: 'The inner loop runs 4 times for each of the 3 outer iterations: 3 × 4 = 12.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is printed?',
+    code: 'int n = 483;\nwhile (n &gt; 0) {\n    System.out.print(n % 10);\n    n /= 10;\n}',
+    choices: ['483', '384', '34', 'The loop is infinite'],
+    answer: 1,
+    why: 'n % 10 yields the rightmost digit each time: 3, then 8, then 4. n /= 10 shrinks n until it reaches 0.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is printed?',
+    code: 'for (int i = 5; i &gt; 0; i -= 2) {\n    System.out.print(i + " ");\n}',
+    choices: ['5 3 1', '5 3', '5 4 3 2 1', '5 3 1 -1'],
+    answer: 0,
+    why: 'i takes values 5, 3, 1. After printing 1, i becomes -1 and the condition fails — -1 is never printed.'
+  },
+  {
+    unit: 'U4',
+    question: 'What happens when this code runs?',
+    code: 'int i = 0;\nwhile (i &lt; 10) {\n    System.out.println(i);\n}',
+    choices: ['Prints 0 through 9', 'Prints 0 through 10', 'An infinite loop', 'The code does not compile'],
+    answer: 2,
+    why: 'i is never updated inside the loop, so i &lt; 10 remains true forever.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is the final value of <code>count</code>?',
+    code: 'int count = 0;\nfor (int i = 0; i &lt; 20; i += 3) {\n    count++;\n}',
+    choices: ['6', '7', '20', '8'],
+    answer: 1,
+    why: 'i takes values 0, 3, 6, 9, 12, 15, 18 — seven iterations — before 21 fails the condition.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is the final value of <code>r</code>?',
+    code: 'String s = "cat";\nString r = "";\nfor (int i = s.length() - 1; i &gt;= 0; i--) {\n    r += s.substring(i, i + 1);\n}',
+    choices: ['<code>cat</code>', '<code>tac</code>', '<code>tca</code>', 'The code does not compile'],
+    answer: 1,
+    why: 'The loop walks indexes 2, 1, 0 and appends t, a, c — the reverse of the original string.'
+  },
+  {
+    unit: 'U4',
+    question: 'How many stars are printed in total?',
+    code: 'for (int r = 1; r &lt;= 3; r++) {\n    for (int c = 0; c &lt; r; c++) {\n        System.out.print("*");\n    }\n}',
+    choices: ['9', '3', '6', '12'],
+    answer: 2,
+    why: 'The inner loop runs r times for r = 1, 2, 3, so the total is 1 + 2 + 3 = 6.'
+  },
+  {
+    unit: 'U4',
+    question: 'What is the final value of <code>x</code>?',
+    code: 'int x = 1;\nwhile (x &lt; 100) {\n    x *= 2;\n}',
+    choices: ['100', '64', '128', 'The loop is infinite'],
+    answer: 2,
+    why: 'x takes values 1, 2, 4, 8, 16, 32, 64, 128. The loop stops once x is 128, the first power of two that is not below 100.'
+  },
+  {
+    unit: 'U5',
+    question: 'Which line is a valid constructor header for a class named <code>Student</code>?',
+    code: '',
+    choices: [
+      '<code>public void Student(String name)</code>',
+      '<code>public Student(String name)</code>',
+      '<code>public student(String name)</code>',
+      '<code>public static Student(String name)</code>'
+    ],
+    answer: 1,
+    why: 'A constructor uses the exact class name (capitalized) and has no return type. void would make it a method.'
+  },
+  {
+    unit: 'U5',
+    question: 'What is the best encapsulation choice for instance variables?',
+    code: '',
+    choices: ['Declare them public', 'Declare them private', 'Declare them static', 'Declare them inside every method'],
+    answer: 1,
+    why: 'Private instance variables hide implementation details. Public methods control appropriate access.'
+  },
+  {
+    unit: 'U5',
+    question: 'What is the output when this method is called as shown?',
+    code: 'public static void change(int x) {\n    x = 99;\n}\n\nint value = 5;\nchange(value);\nSystem.out.println(value);',
+    choices: ['99', '5', '0', 'The code does not compile'],
+    answer: 1,
+    why: 'Primitive arguments are copied. Changing the parameter x does not change value in the caller.'
+  },
+  {
+    unit: 'U5',
+    question: 'A method receives an object reference as a parameter and mutates the object. What can the caller observe?',
+    code: '',
+    choices: [
+      'The mutation is never visible because Java copies every object',
+      'The caller\'s reference becomes null',
+      'The object is automatically cloned before the method runs',
+      'The mutation can be visible because both references point to the same object'
+    ],
+    answer: 3,
+    why: 'The reference is copied, not the object. Both references refer to the same object during the method call.'
+  },
+  {
+    unit: 'U5',
+    question: 'Why can\'t a static method directly access an instance variable?',
+    code: '',
+    choices: [
+      'Instance variables are always final',
+      'Static methods can only return void',
+      'A static method has no current object or this reference',
+      'Instance variables exist only inside constructors'
+    ],
+    answer: 2,
+    why: 'Static methods belong to the class rather than a particular object, so there is no implicit object whose state can be accessed.'
+  },
+  {
+    unit: 'U5',
+    question: 'In a constructor, what does <code>this.name = name;</code> usually mean?',
+    code: '',
+    choices: [
+      'Assign the instance variable to the parameter',
+      'Create a new object named name',
+      'Call a static method named name',
+      'Assign the parameter to the instance variable'
+    ],
+    answer: 3,
+    why: 'The parameter shadows the instance variable. this.name refers to the current object\'s attribute.'
+  },
+  {
+    unit: 'U5',
+    question: 'If a constructor never assigns a <code>private int count;</code> instance variable, what value does it have after construction?',
+    code: '',
+    choices: ['<code>null</code>', '<code>0</code>', 'Undefined — constructors must assign every variable', 'It depends on which constructor is used'],
+    answer: 1,
+    why: 'Instance variables receive default values automatically: 0 for int, 0.0 for double, false for boolean, null for reference types.'
+  },
+  {
+    unit: 'U5',
+    question: 'What is the output?',
+    code: 'public class Counter {\n    private static int total = 0;\n\n    public Counter() {\n        total++;\n    }\n\n    public static int getTotal() {\n        return total;\n    }\n}\n\nCounter a = new Counter();\nCounter b = new Counter();\nCounter c = new Counter();\nSystem.out.println(Counter.getTotal());',
+    choices: ['1', '0', '3', 'A different value for each object'],
+    answer: 2,
+    why: 'A static variable is shared by the whole class. Each of the three constructor calls increments the one shared total.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is the final value of <code>total</code>?',
+    code: 'int[] nums = {4, 1, 7, 3};\nint total = 0;\nfor (int i = 0; i &lt; nums.length; i++) {\n    total += nums[i];\n}',
+    choices: ['11', '15', '14', 'An ArrayIndexOutOfBoundsException occurs'],
+    answer: 1,
+    why: 'The loop visits indices 0 through 3 and adds 4 + 1 + 7 + 3 = 15.'
+  },
+  {
+    unit: 'U6',
+    question: 'After the declaration <code>int[] a = new int[4];</code>, what is the value of <code>a[3]</code>?',
+    code: '',
+    choices: ['3', '0', '4', '<code>null</code>'],
+    answer: 1,
+    why: 'Numeric array elements are initialized to zero by default. null is only the default for reference types.'
+  },
+  {
+    unit: 'U6',
+    question: 'Which expression gives the number of elements in the array <code>arr</code>?',
+    code: '',
+    choices: ['<code>arr.length()</code>', '<code>arr.length</code>', '<code>arr.size()</code>', '<code>length(arr)</code>'],
+    answer: 1,
+    why: 'Arrays expose length as a field — no parentheses. length() is the String method; size() belongs to ArrayList, which is a second-semester topic.'
+  },
+  {
+    unit: 'U6',
+    question: 'What happens when this code runs?',
+    code: 'int[] nums = {2, 4, 6};\nSystem.out.println(nums[nums.length]);',
+    choices: [
+      'It prints 6',
+      'It prints 3',
+      'An ArrayIndexOutOfBoundsException occurs',
+      'It prints 0'
+    ],
+    answer: 2,
+    why: 'nums.length is 3, but valid indices are only 0, 1, and 2. Index 3 is out of bounds.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is printed?',
+    code: 'int[] nums = {1, 2, 3};\nfor (int n : nums) {\n    n = n * 2;\n}\nSystem.out.println(nums[0]);',
+    choices: ['2', '1', '3', '6'],
+    answer: 1,
+    why: 'The enhanced for loop variable n is a copy of each element. Doubling n never writes back into nums.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is printed?',
+    code: 'int[] nums = {1, 2, 3};\nfor (int i = 0; i &lt; nums.length; i++) {\n    nums[i] = nums[i] * 2;\n}\nSystem.out.println(nums[0]);',
+    choices: ['1', '2', '4', 'The code does not compile'],
+    answer: 1,
+    why: 'The indexed loop writes directly into the array slots, so nums[0] becomes 2. Compare with the enhanced-for version.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is printed?',
+    code: 'int[] a = {1, 2, 3};\nint[] b = a;\nb[1] = 50;\nSystem.out.println(a[1]);',
+    choices: ['2', '1', '50', 'The code does not compile'],
+    answer: 2,
+    why: 'int[] b = a copies the reference, not the array. Both variables point to the same array, so the change is visible through either name.'
+  },
+  {
+    unit: 'U6',
+    question: 'What happens when this code runs?',
+    code: 'String[] names = new String[2];\nSystem.out.println(names[0].length());',
+    choices: [
+      'A NullPointerException occurs at run time',
+      'It prints 0',
+      'The code does not compile',
+      'An ArrayIndexOutOfBoundsException occurs'
+    ],
+    answer: 0,
+    why: 'Index 0 is valid, but the slot holds null — no String constructor ever ran. Calling a method on null throws a NullPointerException.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is the final value of <code>count</code>?',
+    code: 'int[] nums = {5, 10, 15, 20};\nint count = 0;\nfor (int n : nums) {\n    if (n % 10 == 0) {\n        count++;\n    }\n}',
+    choices: ['4', '1', '2', '3'],
+    answer: 2,
+    why: 'Only 10 and 20 are divisible by 10, so count becomes 2.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is printed?',
+    code: 'int[] nums = {10, 20, 30};\nfor (int i = nums.length - 1; i &gt;= 0; i--) {\n    System.out.print(nums[i] + " ");\n}',
+    choices: ['30 20 10', '10 20 30', '30 20', 'An ArrayIndexOutOfBoundsException occurs'],
+    answer: 0,
+    why: 'Starting at index length - 1 and decrementing visits every valid index in reverse order — no out-of-bounds access.'
+  },
+  {
+    unit: 'U6',
+    question: 'What is the final value of <code>sum</code>?',
+    code: 'int[] nums = {3, 8, 5, 2, 7};\nint sum = 0;\nfor (int i = 0; i &lt; nums.length; i += 2) {\n    sum += nums[i];\n}',
+    choices: ['15', '10', '23', '25'],
+    answer: 0,
+    why: 'i steps by 2, visiting indices 0, 2, 4 — elements 3, 5, 7 — for a sum of 15.'
+  },
+  {
+    unit: 'U6',
+    question: 'Why is this maximum-finding code sometimes wrong?',
+    code: 'int max = 0;\nfor (int i = 0; i &lt; arr.length; i++) {\n    if (arr[i] &gt; max) {\n        max = arr[i];\n    }\n}',
+    choices: [
+      'It always causes an ArrayIndexOutOfBoundsException',
+      'It finds the minimum instead of the maximum',
+      'It reports 0 instead of the real maximum when every element is negative',
+      'Nothing — it is always correct'
+    ],
+    answer: 2,
+    why: 'Initializing max to 0 assumes some element is positive. Correct version: start with max = arr[0] and loop from index 1.'
+  },
+  {
+    unit: 'U6',
+    question: 'What does this code print?',
+    code: 'public static void mystery(int[] arr) {\n    arr[0] = 99;\n}\n\nint[] data = {1, 2, 3};\nmystery(data);\nSystem.out.println(data[0]);',
+    choices: ['1', '99', '0', 'The code does not compile'],
+    answer: 1,
+    why: 'The parameter receives a copy of the reference to the same array, so modifying arr[0] modifies the caller\'s array.'
+  }
+];
+
+const quizQuestions = document.getElementById('quizQuestions');
+const scoreCorrect = document.getElementById('scoreCorrect');
+const scoreAnswered = document.getElementById('scoreAnswered');
+const quizProgress = document.getElementById('quizProgress');
+const quizPercent = document.getElementById('quizPercent');
+const quizFilter = document.getElementById('quizFilter');
+const quizState = new Array(quizData.length).fill(null);
+let renderedSet = [];
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = temp;
+  }
+  return arr;
+}
+
+function renderQuiz() {
+  const filter = quizFilter.value;
+  renderedSet = filter === 'all'
+    ? quizData.map((_, i) => i)
+    : quizData.map((item, i) => item.unit === filter ? i : -1).filter(i => i !== -1);
+  document.getElementById('scoreTotal').textContent = renderedSet.length;
+  quizQuestions.innerHTML = renderedSet.map(qi => {
+    const item = quizData[qi];
+    const order = shuffle(item.choices.map((_, i) => i));
+    const answered = quizState[qi] !== null;
+    const codeBlock = item.code ? '<pre class="code"><code>' + item.code + '</code></pre>' : '';
+    const choices = order.map((origIndex, displayIndex) => {
+      let cls = 'choice';
+      if (answered) {
+        if (origIndex === item.answer) cls += ' correct';
+        else if (quizState[qi] === origIndex) cls += ' incorrect';
+      }
+      return '<button class="' + cls + '" type="button" data-q="' + qi + '" data-c="' + origIndex + '"' + (answered ? ' disabled' : '') + '>' + String.fromCharCode(65 + displayIndex) + '. ' + item.choices[origIndex] + '</button>';
+    }).join('');
+    const explanation = answered
+      ? '<strong>' + (quizState[qi] === item.answer ? 'Correct. ' : 'Not quite. ') + '</strong>' + item.why
+      : '';
+    return '<article class="quiz-question" id="question-' + qi + '">' +
+      '<div class="quiz-meta"><span>Question ' + (qi + 1) + '</span><span>' + item.unit + '</span></div>' +
+      '<h3>' + item.question + '</h3>' + codeBlock +
+      '<div class="choices">' + choices + '</div>' +
+      '<div class="explain' + (answered ? ' show' : '') + '" id="explain-' + qi + '">' + explanation + '</div>' +
+      '</article>';
+  }).join('');
+}
+renderQuiz();
+
+function updateQuizScore() {
+  const answered = renderedSet.filter(qi => quizState[qi] !== null).length;
+  const correct = renderedSet.filter(qi => quizState[qi] === quizData[qi].answer).length;
+  scoreCorrect.textContent = correct;
+  scoreAnswered.textContent = answered;
+  const pct = renderedSet.length ? Math.round((correct / renderedSet.length) * 100) : 0;
+  quizProgress.style.width = pct + '%';
+  quizPercent.textContent = pct + '%';
+}
+
+quizQuestions.addEventListener('click', event => {
+  const button = event.target.closest('button.choice');
+  if (!button) return;
+  const qi = Number(button.dataset.q);
+  const ci = Number(button.dataset.c);
+  if (quizState[qi] !== null) return;
+
+  const item = quizData[qi];
+  const correct = ci === item.answer;
+  quizState[qi] = ci;
+
+  const container = document.getElementById('question-' + qi);
+  Array.from(container.querySelectorAll('.choice')).forEach(choiceButton => {
+    choiceButton.disabled = true;
+    const orig = Number(choiceButton.dataset.c);
+    if (orig === item.answer) choiceButton.classList.add('correct');
+    if (orig === ci && !correct) choiceButton.classList.add('incorrect');
+  });
+
+  const explain = document.getElementById('explain-' + qi);
+  explain.innerHTML = '<strong>' + (correct ? 'Correct. ' : 'Not quite. ') + '</strong>' + item.why;
+  explain.classList.add('show');
+  updateQuizScore();
+});
+
+document.getElementById('resetQuiz').addEventListener('click', () => {
+  quizState.fill(null);
+  renderQuiz();
+  updateQuizScore();
+});
+quizFilter.addEventListener('change', () => {
+  renderQuiz();
+  updateQuizScore();
+});
+updateQuizScore();
+
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('show', window.scrollY > 600);
+});
+
+const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+function updateActiveNav() {
+  let activeId = '';
+  sections.forEach(section => {
+    if (section.getBoundingClientRect().top <= 110) activeId = section.id;
+  });
+  navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + activeId));
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+</script>
+</body>
+</html>
