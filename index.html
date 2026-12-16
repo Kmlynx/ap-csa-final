@@ -622,6 +622,7 @@
     <a href="#unit6">Unit 6</a>
     <a href="#flashcards">Flashcards</a>
     <a href="#quiz">Quiz</a>
+    <a href="#cram-before">Cram b4 test</a>
     <a href="#final-prep">Final check</a>
     <span class="spacer"></span>
     <button class="btn small outline theme-toggle" type="button" id="themeToggle">Dark mode</button>
@@ -1549,6 +1550,71 @@ for (int i = 0; i &lt; scores.length; i++) {
         <div class="callout tip" style="margin-top:14px">
           <strong>Target</strong>
           If you miss a question, read the explanation, then redo the related flashcards. Answers are saved automatically in this browser; reset only when you want a clean reshuffled run.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="cram-before">
+    <div class="section-head">
+      <div>
+        <h2>Cram before the test</h2>
+        <p>You are in the hallway, or it is late tonight and the priority plan is done. This is the 15-minute version — the highest-yield facts, rapid-fire. Cover the right column, ask the question, check yourself.</p>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Rapid-fire recall</h3>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+          <thead><tr><th>Ask yourself</th><th>Answer</th></tr></thead>
+          <tbody>
+            <tr><td><code>9 / 4</code> vs. <code>9 / 4.0</code>?</td><td><code>2</code> (int division) vs. <code>2.25</code> (one double is enough)</td></tr>
+            <tr><td><code>14 % 5</code>? What does <code>%</code> give?</td><td><code>4</code> — the remainder. Even check: <code>n % 2 == 0</code></td></tr>
+            <tr><td><code>(int) 7.99</code>?</td><td><code>7</code> — casting truncates, never rounds</td></tr>
+            <tr><td>Random int from min to max inclusive?</td><td><code>(int)(Math.random() * (max - min + 1)) + min</code></td></tr>
+            <tr><td><code>"hello".substring(1, 4)</code>?</td><td><code>"ell"</code> — start inclusive, end exclusive</td></tr>
+            <tr><td><code>"abc".indexOf("z")</code>?</td><td><code>-1</code> — not found returns -1, not an error</td></tr>
+            <tr><td>Compare String contents?</td><td><code>equals</code>. <code>==</code> on objects compares references</td></tr>
+            <tr><td><code>compareTo</code> negative means?</td><td>This string comes before the other alphabetically</td></tr>
+            <tr><td>Call a method on <code>null</code>?</td><td><code>NullPointerException</code> at run time</td></tr>
+            <tr><td><code>!(a &amp;&amp; b)</code> equals?</td><td><code>!a || !b</code> — De Morgan, flip the operator too</td></tr>
+            <tr><td><code>s != null &amp;&amp; s.length() &gt; 0</code> — why safe?</td><td>Short-circuit: left false means right never runs</td></tr>
+            <tr><td>Independent <code>if</code>s vs. if-else-if chain?</td><td>Separate ifs can ALL run; a chain runs at most one branch</td></tr>
+            <tr><td><code>for</code> loop execution order?</td><td>Init once → check → body → update → check…</td></tr>
+            <tr><td>Body runs zero times when?</td><td>Condition is false before the first iteration</td></tr>
+            <tr><td>Nested loop total iterations?</td><td>Multiply outer × inner</td></tr>
+            <tr><td><code>new int[5]</code> holds?</td><td>Five zeros. Valid indices <code>0–4</code>; <code>a[5]</code> crashes</td></tr>
+            <tr><td><code>new String[3]</code> holds?</td><td>Three <code>null</code>s — object slots default to null</td></tr>
+            <tr><td>Array length vs String length?</td><td><code>arr.length</code> (field) vs. <code>s.length()</code> (method)</td></tr>
+            <tr><td>Max/min starts at?</td><td><code>nums[0]</code> — never 0, or all-negative arrays break</td></tr>
+            <tr><td>Modify elements in a loop?</td><td>Indexed <code>for</code> only — enhanced for iterates copies</td></tr>
+            <tr><td><code>int[] b = a;</code> does what?</td><td>Aliases the same array — changes through b show in a</td></tr>
+            <tr><td>Search returns nothing found?</td><td><code>-1</code>, after the loop ends</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+      <aside class="grid" style="gap:16px">
+        <div class="card">
+          <h3>Write these from memory — 5 minutes</h3>
+          <ul class="concept-list">
+            <li>Array sum: <code>for (int n : nums) sum += n;</code></li>
+            <li>Array max: seed <code>nums[0]</code>, loop, update if larger</li>
+            <li>Count-if: loop, <code>if (cond) count++;</code></li>
+            <li>Linear search: loop indices, return i on match, <code>-1</code> after</li>
+            <li>Digit peel: <code>n % 10</code> then <code>n /= 10</code> while <code>n &gt; 0</code></li>
+            <li>String reverse: <code>result += s.substring(i, i + 1)</code> from the end</li>
+          </ul>
+          <p class="muted small" style="margin-top:10px">If any take more than 30 seconds, that is the thing to re-read — nothing else.</p>
+        </div>
+        <div class="callout tip">
+          <strong>Walking in</strong>
+          Read conditions twice — most missed questions are wrong traces, not unknown material. Integer division and excluded endpoints cause more lost points than anything else. Budget time per question; flag and move rather than stall. Answer every question.
+        </div>
+        <div class="callout warn">
+          <strong>Only got 5 minutes?</strong>
+          Read the recall list on the right of <a href="#final-prep">Final check</a> and the top of <a href="#traps">common mistakes</a>. That is the whole test in miniature.
         </div>
       </aside>
     </div>
