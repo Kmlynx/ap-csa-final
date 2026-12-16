@@ -1809,7 +1809,7 @@ for (int i = 0; i &lt; scores.length; i++) {
         </div>
         <div class="callout tip" style="margin-top:14px">
           <strong>Target</strong>
-          If you miss a question, read the explanation, then redo the related flashcards. Reset to reshuffle — the correct answer moves position every time.
+          If you miss a question, read the explanation, then redo the related flashcards. Answers are saved automatically in this browser; reset only when you want a clean reshuffled run.
         </div>
       </aside>
     </div>
@@ -2542,7 +2542,13 @@ const scoreAnswered = document.getElementById('scoreAnswered');
 const quizProgress = document.getElementById('quizProgress');
 const quizPercent = document.getElementById('quizPercent');
 const quizFilter = document.getElementById('quizFilter');
-const quizState = new Array(quizData.length).fill(null);
+const quizState = (() => {
+  try {
+    const saved = JSON.parse(store.get('csa-quiz-state') || 'null');
+    if (Array.isArray(saved) && saved.length === quizData.length) return saved;
+  } catch (e) {}
+  return new Array(quizData.length).fill(null);
+})();
 let renderedSet = [];
 
 function shuffle(arr) {
@@ -2607,6 +2613,7 @@ quizQuestions.addEventListener('click', event => {
   const item = quizData[qi];
   const correct = ci === item.answer;
   quizState[qi] = ci;
+  store.set('csa-quiz-state', JSON.stringify(quizState));
 
   const container = document.getElementById('question-' + qi);
   Array.from(container.querySelectorAll('.choice')).forEach(choiceButton => {
@@ -2624,10 +2631,16 @@ quizQuestions.addEventListener('click', event => {
 
 document.getElementById('resetQuiz').addEventListener('click', () => {
   quizState.fill(null);
+  store.remove('csa-quiz-state');
   renderQuiz();
   updateQuizScore();
 });
+if (store.get('csa-quiz-filter')) {
+  quizFilter.value = store.get('csa-quiz-filter');
+  renderQuiz();
+}
 quizFilter.addEventListener('change', () => {
+  store.set('csa-quiz-filter', quizFilter.value);
   renderQuiz();
   updateQuizScore();
 });
